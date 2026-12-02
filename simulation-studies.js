@@ -3,6 +3,11 @@
 
   const gallery = document.getElementById("simulation-studies");
   const english = {
+    aoiShift: "AOI mark shift",
+    pixelScale: "Object-space scale (µm/px)",
+    scaleNote: "Assume a fixed camera and datum. The mark moves with the free end parallel to the image plane. Divide the extension by the object-space distance per pixel. Replace the illustrative 2 µm/px with your calibrated scale.",
+    scaleError: "Enter a value of at least 0.001 µm/px.",
+    aoiFocus: "With AOI focus set at the rim, the center of the second disc is 4.52 µm from the focal plane. Compare this with the acceptable defocus in that direction. Clamping can change the shape of the disc.",
     heading: "Simulation and design optimization",
     deck: "Three AI-generated qualitative field plots show how a copper strip expands, a bonded wafer bows, and coolant warms along a microchannel.",
     tabDeformation: "Thermal deformation",
@@ -48,7 +53,12 @@
   }));
 
   const tabs = [...gallery.querySelectorAll('[role="tab"]')];
+  const linkedTab = () => tabs.find(tab => "#" + tab.id === location.hash);
+
   function activate(tab) {
+    if (linkedTab() && location.hash !== "#" + tab.id) {
+      history.replaceState(history.state, "", "#" + tab.id);
+    }
     tabs.forEach(item => {
       const selected = item === tab;
       item.tabIndex = selected ? 0 : -1;
@@ -56,6 +66,13 @@
       document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
     });
   }
+  function selectLinkedTab() {
+    const tab = linkedTab();
+    if (tab) activate(tab);
+  }
+  selectLinkedTab();
+  window.addEventListener("hashchange", selectLinkedTab);
+
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => activate(tab));
     tab.addEventListener("keydown", event => {
@@ -76,6 +93,9 @@
   const rise = document.getElementById("temperature-rise");
   const expansion = document.getElementById("expansion-value");
   const temperature = document.getElementById("temperature-value");
+  const pixelScale = document.getElementById("pixel-scale");
+  const shift = document.getElementById("aoi-pixel-shift");
+  const scaleError = document.getElementById("scale-error");
   const initialLengthMm = 50;
   const expansionPerKelvin = 17e-6;
   function updateExpansion() {
@@ -84,8 +104,15 @@
     expansion.value = Number(micrometers.toFixed(2)) + " µm";
     temperature.value = deltaT + " K";
     rise.setAttribute("aria-valuetext", temperature.value);
+    const valid = pixelScale.validity.valid;
+    scaleError.hidden = valid;
+    pixelScale.setAttribute("aria-invalid", String(!valid));
+    pixelScale.setAttribute("aria-describedby", valid ? "scale-note" : "scale-error");
+    shift.value = valid ? Number((micrometers / pixelScale.valueAsNumber).toFixed(3)) + " px" : "—";
   }
   rise.addEventListener("input", updateExpansion);
+  pixelScale.addEventListener("input", updateExpansion);
+  window.addEventListener("pageshow", updateExpansion);
   updateExpansion();
 
   window.updateSimulationStudies = language => {

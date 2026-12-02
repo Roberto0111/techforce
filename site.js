@@ -20,6 +20,19 @@
 
   const phrases = {
     zh: {
+      aoiSimLink: "查看對位與對焦模擬",
+      aoiSimTitle: "AOI 對位與對焦",
+      aoiSimScope: "用三個通用算例，估算影像中的位置偏移或工件與鏡頭之間的距離變化。實機判讀需要相機校正值、鏡頭景深與裝夾條件。",
+      aoiThermal: "升溫後，標記會移動幾個像素？",
+      aoiThermalDesc: "以銅片自由端的標記為例，調整溫升和每像素對應的實際長度，估算標記在影像中移動的距離。",
+      aoiThermalLink: "計算熱變形與像素偏移",
+      aoiBow: "邊緣對焦時，中心還清楚嗎？",
+      aoiBowDesc: "矽與玻璃接合後冷卻，圓片中心與邊緣形成高度差。以邊緣對焦，將中心翹曲量與該方向的容許離焦量比較。",
+      aoiBowLink: "比較三種熱翹曲結果",
+      aoiBeam: "橫樑受力，鏡頭會移動多少？",
+      aoiBeamDesc: "假設鏡頭固定在橫樑中央、載台靜止，可用跨中撓度估算工作距離的變化。連結採用接合機橫樑作為示例。",
+      aoiBeamLink: "查看橫樑撓度與應力",
+      aoiBack: "查看 AOI 對位與對焦應用",
       inspectionNav: "AOI 檢測機",
       inspectionNote: "檢測與複判方法",
       inspectionTitle: "AOI 檢測機",
@@ -65,6 +78,19 @@
       thermalAlt:"透明上蓋下方的鑽石板剖面，可見平行微流道。", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt: "TechForce 固晶機斜前方概念圖，可見前方操作面板與透明機罩內的工作區。"
     },
     en: {
+      aoiSimLink: "Explore alignment and focus",
+      aoiSimTitle: "AOI alignment and focus",
+      aoiSimScope: "These three generic studies explore image shift and changes in lens-to-part distance. To apply them to an inspection station, use its camera calibration, depth of field and fixture conditions.",
+      aoiThermal: "How many pixels does a mark shift as it warms?",
+      aoiThermalDesc: "Vary the temperature rise and the calibrated distance per pixel to estimate how far a mark at the free end of a copper strip moves in the image.",
+      aoiThermalLink: "Calculate thermal image shift",
+      aoiBow: "Will the center stay in focus?",
+      aoiBowDesc: "A bonded silicon–glass disc bows as it cools. With the rim in focus, compare the center height change with the available depth of field in that direction.",
+      aoiBowLink: "Compare three warpage results",
+      aoiBeam: "How far does a supported lens move?",
+      aoiBeamDesc: "If the lens sits at midspan and the stage stays fixed, beam deflection estimates the change in working distance. This example uses a bonding-machine crossbeam.",
+      aoiBeamLink: "View deflection and stress",
+      aoiBack: "View AOI alignment and focus applications",
       inspectionNav: "AOI inspection",
       inspectionNote: "Inspection and review method",
       inspectionTitle: "Automated optical inspection (AOI)",
@@ -215,6 +241,19 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   window.addEventListener("pageshow", event => {
+    // A restored scroll position can precede font layout and hide a linked
+    // simulation heading or tab behind the sticky header on narrow screens.
+    if (simulation && /^#(case-|tab-)/.test(location.hash)) {
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target) return;
+        const top = target.getBoundingClientRect().top;
+        const headerHeight = find(".header").offsetHeight;
+        if (top > -headerHeight && top < headerHeight) {
+          target.scrollIntoView({behavior: "instant", block: "start"});
+        }
+      }));
+    }
     if (!event.persisted) return;
     try {
       const saved = localStorage.getItem("techforce-language");

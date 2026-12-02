@@ -306,3 +306,24 @@ body:has(#die-bonder) .dialog-image { background: #101112; }
 @media(max-width:760px) {
   .machine-view span { position: static; display: block; text-align: center; padding: .55rem; border: 0; border-radius: 0; background: #1b1d20; }
 }
+
+/* AOI applications of the engineering studies */
+.aoi-models { padding-block: clamp(2rem, 4vw, 4.5rem); border-top: 1px solid #c9cbc5; }
+.aoi-models h2 { font-size: clamp(1.65rem, 2.5vw, 2.5rem); }
+.aoi-models p { color: #444948; font-size: 1rem; line-height: 1.75; }
+.aoi-models > p { max-width: 46rem; margin-top: .85rem; }
+.aoi-model-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.7vw, 3rem); margin-top: 1.8rem; }
+.aoi-model-grid a { display: flex; flex-direction: column; align-items: flex-start; }
+.aoi-model-grid img { display: block; width: 100%; height: auto; border: 1px solid #ced0ca; }
+.aoi-model-grid h3 { margin: 1rem 0 .55rem; font-size: clamp(1.18rem, 1.55vw, 1.65rem); letter-spacing: -.025em; line-height: 1.4; text-wrap: balance; }
+.aoi-model-grid span { padding-block: 1rem .5rem; margin-top: auto; font-weight: 600; color: #893c1b; text-decoration: underline; text-underline-offset: .28em; }
+.aoi-model-grid a:hover img { border-color: #95431e; }
+.aoi-model-grid a:hover span { color: var(--ink); }
+.case-application { display: inline-block; color: #ffd3ba; margin-top: .8rem; text-decoration: underline; text-underline-offset: .25em; }
+#pixel-scale { width: 6rem; flex-shrink: 0; padding: .48rem; font: inherit; font-size: 1rem; border: 1px solid #74796f; border-radius: 3px; }
+#aoi-pixel-shift { font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+.expansion-result:has(#aoi-pixel-shift) { flex-wrap: wrap; }
+#scale-error { color: #952d13; }
+@media(max-width:760px) {
+  .aoi-model-grid { grid-template-columns: 1fr; gap: 2rem; }
+}

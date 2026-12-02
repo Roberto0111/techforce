@@ -9,13 +9,13 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/simulation.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=pages">
+  <link rel="stylesheet" href="style.css?v=aoisim">
   <script defer src="topics.js?v=diamond"></script>
   <script defer src="flow-diagram.js"></script>
-  <script defer src="simulation-studies.js"></script>
+  <script defer src="simulation-studies.js?v=aoisim"></script>
   <script defer src="case-data.js"></script>
-  <script defer src="engineering-cases.js"></script>
-  <script defer src="site.js?v=diamond"></script>
+  <script defer src="engineering-cases.js?v=aoisim"></script>
+  <script defer src="site.js?v=aoisim"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-copy="skip">跳至主要內容</a>
@@ -110,6 +110,15 @@
             <input type="range" min="0" max="100" value="60" id="temperature-rise">
             <p class="study-note" data-study-copy="deformationModel">線性算例採用 50 mm 長的銅片，假設膨脹係數固定為 17 ppm/K。自由伸長量 ΔL = αL₀ΔT。</p>
           </div>
+          <div class="study-readout">
+            <div class="expansion-result"><span data-study-copy="aoiShift">AOI 標記偏移</span><output id="aoi-pixel-shift" for="temperature-rise pixel-scale">25.5 px</output></div>
+            <div class="temperature-label"><label for="pixel-scale" data-study-copy="pixelScale">物方影像比例（µm/px）</label>
+              <input id="pixel-scale" type="number" inputmode="decimal" min="0.001" step="any" value="2" required aria-describedby="scale-note">
+            </div>
+            <p class="study-note" id="scale-note" data-study-copy="scaleNote">假設相機與定位端固定，標記隨自由端在成像平面內移動。伸長量除以每像素對應的實際長度，即為像素偏移。預設 2 µm/px 是示例，可輸入校正值。</p>
+            <p id="scale-error" hidden data-study-copy="scaleError">請輸入至少 0.001 µm/px 的數值。</p>
+            <a class="study-source" href="aoi.html#aoi-simulations" data-copy="aoiBack">查看 AOI 對位與對焦應用</a>
+          </div>
         </div>
       </article>
       <article id="study-warpage" class="study" role="tabpanel" aria-labelledby="tab-warpage" hidden>
@@ -129,6 +138,8 @@
               <tbody><tr><td>3.1 ppm/K</td><td>1.51 µm</td></tr><tr><td>3.5 ppm/K</td><td>4.52 µm</td></tr><tr><td>4.0 ppm/K</td><td>8.28 µm</td></tr></tbody></table>
             <p class="study-note" data-study-copy="warpageModel">直徑 20 mm，400 µm 矽與 300 µm 玻璃完全接合。由無應力的 105 °C 均勻冷卻至 25 °C。三組係數皆為假設值，中心位移均朝矽側。</p>
             <a class="study-source" href="https://arxiv.org/abs/1802.02559" target="_blank" rel="noopener" data-study-copy="warpageReference">雙層材料的熱應力模型文獻</a>
+            <p class="study-note" data-study-copy="aoiFocus">AOI 若對焦在邊緣，第二組圓片中心會偏離焦平面 4.52 µm。請與鏡頭在該方向的可接受離焦量比較。實際裝夾可能改變板形。</p>
+            <a class="study-source" href="aoi.html#aoi-simulations" data-copy="aoiBack">查看 AOI 對位與對焦應用</a>
           </div>
         </div>
       </article>

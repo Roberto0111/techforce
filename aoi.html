@@ -9,9 +9,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/aoi.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=pages">
+  <link rel="stylesheet" href="style.css?v=aoisim">
   <script defer src="topics.js?v=diamond"></script>
-  <script defer src="site.js?v=diamond"></script>
+  <script defer src="site.js?v=aoisim"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-copy="skip">跳至主要內容</a>
@@ -41,12 +41,37 @@
         <p class="area-intro" data-copy="inspectionIntro">晶粒邊角的暗區，是崩邊還是反光？比較不同照明角度下的影像，標出疑似缺陷的位置，再用顯微鏡複查，統計漏檢與誤報。</p>
         <div class="area-links">
           <button type="button" aria-haspopup="dialog" data-topic="aoi" data-copy="inspectionNote">檢測與複判方法</button>
+          <a href="#aoi-simulations" data-copy="aoiSimLink">查看對位與對焦模擬</a>
         </div>
       </div>
       <figure>
         <img src="assets/aoi.webp" width="1500" height="1000" fetchpriority="high" alt="">
         <figcaption data-copy="inspectionCaption">概念圖 · 檢測鏡頭與晶圓載台</figcaption>
       </figure>
+    </section>
+    <section class="aoi-models" id="aoi-simulations" aria-labelledby="aoi-models-title">
+      <h2 id="aoi-models-title" data-copy="aoiSimTitle">AOI 對位與對焦</h2>
+      <p data-copy="aoiSimScope">用三個通用算例，估算影像中的位置偏移或工件與鏡頭之間的距離變化。實機判讀需要相機校正值、鏡頭景深與裝夾條件。</p>
+      <div class="aoi-model-grid">
+        <a href="simulation.html#tab-deformation" aria-labelledby="aoiThermal-link">
+          <img src="assets/deformation-field.webp" alt="" loading="lazy" width="1536" height="1024">
+          <h3 data-copy="aoiThermal">升溫後，標記會移動幾個像素？</h3>
+          <p data-copy="aoiThermalDesc">以銅片自由端的標記為例，調整溫升和每像素對應的實際長度，估算標記在影像中移動的距離。</p>
+          <span id="aoiThermal-link" data-copy="aoiThermalLink">計算熱變形與像素偏移</span>
+        </a>
+        <a href="simulation.html#tab-warpage" aria-labelledby="aoiBow-link">
+          <img src="assets/warpage-field.webp" alt="" loading="lazy" width="1536" height="1024">
+          <h3 data-copy="aoiBow">邊緣對焦時，中心還清楚嗎？</h3>
+          <p data-copy="aoiBowDesc">矽與玻璃接合後冷卻，圓片中心與邊緣形成高度差。以邊緣對焦，將中心翹曲量與該方向的容許離焦量比較。</p>
+          <span id="aoiBow-link" data-copy="aoiBowLink">比較三種熱翹曲結果</span>
+        </a>
+        <a href="simulation.html#case-bending" aria-labelledby="aoiBeam-link">
+          <img src="cases/bending.webp" alt="" loading="lazy" width="1536" height="1024">
+          <h3 data-copy="aoiBeam">橫樑受力，鏡頭會移動多少？</h3>
+          <p data-copy="aoiBeamDesc">假設鏡頭固定在橫樑中央、載台靜止，可用跨中撓度估算工作距離的變化。連結採用接合機橫樑作為示例。</p>
+          <span id="aoiBeam-link" data-copy="aoiBeamLink">查看橫樑撓度與應力</span>
+        </a>
+      </div>
     </section>
   </div>
 </main>

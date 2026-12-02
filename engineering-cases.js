@@ -33,6 +33,13 @@
     figure.querySelector("img").src = figure.href;
     card.querySelector(".case-reference").href = data.sourceUrl;
     card.querySelector(".case-download").href = "cases/" + (data.scriptFile || data.id + ".py");
+    if (data.id === "bending") {
+      const application = document.createElement("a");
+      application.href = "aoi.html#aoi-simulations";
+      application.className = "case-application";
+      application.dataset.copy = "aoiBack";
+      card.append(application);
+    }
     grid.append(card);
     return {data, card};
   });
