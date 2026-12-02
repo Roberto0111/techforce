@@ -9,13 +9,13 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/simulation.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=aoisim">
+  <link rel="stylesheet" href="style.css?v=aoiservice">
   <script defer src="topics.js?v=diamond"></script>
   <script defer src="flow-diagram.js"></script>
   <script defer src="simulation-studies.js?v=aoisim"></script>
   <script defer src="case-data.js"></script>
-  <script defer src="engineering-cases.js?v=aoisim"></script>
-  <script defer src="site.js?v=aoisim"></script>
+  <script defer src="engineering-cases.js?v=aoiservice"></script>
+  <script defer src="site.js?v=aoiservice"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-copy="skip">跳至主要內容</a>
@@ -45,6 +45,7 @@
         <p class="area-intro" data-copy="physicalIntro">能否快速預測新設計的熱點？我們規劃用幾何、功率與流量的模擬資料訓練代理模型，以能量守恆檢查預測，再用未參與訓練的工況與實測溫度驗證。下方公開算例提供物理模型基準。</p>
         <div class="area-links">
           <button type="button" aria-haspopup="dialog" data-topic="simulation" data-copy="physicalNote">熱流建模研究</button>
+          <a href="#aoi-simulations" data-copy="aoiSimLink">AOI 模擬工程服務</a>
           <a href="#engineering-cases" data-copy="physicsCases">開源模擬算例</a>
           <a href="#simulation-studies" data-copy="studiesNav">模擬圖輯</a>
           <a href="#flow-lab" data-copy="labNav">流道設計室</a>
@@ -54,6 +55,37 @@
         <img src="assets/simulation.webp" width="1500" height="1000" fetchpriority="high" alt="">
         <figcaption data-copy="physicalCaption">概念圖 · 風冷機箱表面溫度分布</figcaption>
       </figure>
+    </section>
+  </div>
+  <div class="container">
+    <section class="aoi-models" id="aoi-simulations" aria-labelledby="aoi-models-title">
+      <h2 id="aoi-models-title" data-copy="aoiSimLink">AOI 模擬工程服務</h2>
+      <p data-copy="aoiSimScope">TechForce 可依您的 AOI 檢測條件建立熱與結構模型，協助比較工件固定方式或鏡頭支架設計，評估哪個方案能讓標記維持對位、檢測表面保持在景深內。</p>
+      <dl class="aoi-service-details">
+        <div><dt data-copy="aoiInputs">建模資料</dt><dd data-copy="aoiInputsText">依分析項目提供工件與支架尺寸、材料、裝夾方式、溫度或載荷，以及相機校正值、鏡頭景深與允許的對位誤差。</dd></div>
+        <div><dt data-copy="aoiOutputs">分析結果</dt><dd data-copy="aoiOutputsText">可提供變形分布圖、標記偏移量（µm 與像素）及離焦量，並標出可能超出容許範圍的位置，供設計調整與實機驗證。</dd></div>
+      </dl>
+      <h3 data-copy="aoiExamples">通用算例</h3>
+      <div class="aoi-model-grid">
+        <a href="#tab-deformation" aria-labelledby="aoiThermal-link">
+          <img src="assets/deformation-field.webp" alt="" loading="lazy" width="1536" height="1024">
+          <h4 data-copy="aoiThermal">升溫後，標記會移動幾個像素？</h4>
+          <p data-copy="aoiThermalDesc">以銅片自由端的標記為例，調整溫升和每像素對應的實際長度，估算標記在影像中移動的距離。</p>
+          <span id="aoiThermal-link" data-copy="aoiThermalLink">計算熱變形與像素偏移</span>
+        </a>
+        <a href="#tab-warpage" aria-labelledby="aoiBow-link">
+          <img src="assets/warpage-field.webp" alt="" loading="lazy" width="1536" height="1024">
+          <h4 data-copy="aoiBow">邊緣對焦時，中心還清楚嗎？</h4>
+          <p data-copy="aoiBowDesc">矽與玻璃接合後冷卻，圓片中心與邊緣形成高度差。以邊緣對焦，將中心翹曲量與該方向的容許離焦量比較。</p>
+          <span id="aoiBow-link" data-copy="aoiBowLink">比較三種熱翹曲結果</span>
+        </a>
+        <a href="#case-bending" aria-labelledby="aoiBeam-link">
+          <img src="cases/bending.webp" alt="" loading="lazy" width="1536" height="1024">
+          <h4 data-copy="aoiBeam">橫樑受力，鏡頭會移動多少？</h4>
+          <p data-copy="aoiBeamDesc">假設鏡頭固定在橫樑中央、載台靜止，可用跨中撓度估算工作距離的變化。連結採用接合機橫樑作為示例。</p>
+          <span id="aoiBeam-link" data-copy="aoiBeamLink">查看橫樑撓度與應力</span>
+        </a>
+      </div>
     </section>
   </div>
   <section id="engineering-cases" class="engineering-cases section" aria-labelledby="cases-heading">
@@ -117,7 +149,7 @@
             </div>
             <p class="study-note" id="scale-note" data-study-copy="scaleNote">假設相機與定位端固定，標記隨自由端在成像平面內移動。伸長量除以每像素對應的實際長度，即為像素偏移。預設 2 µm/px 是示例，可輸入校正值。</p>
             <p id="scale-error" hidden data-study-copy="scaleError">請輸入至少 0.001 µm/px 的數值。</p>
-            <a class="study-source" href="aoi.html#aoi-simulations" data-copy="aoiBack">查看 AOI 對位與對焦應用</a>
+            <a class="study-source" href="#aoi-simulations" data-copy="aoiBack">查看 AOI 模擬工程服務</a>
           </div>
         </div>
       </article>
@@ -139,7 +171,7 @@
             <p class="study-note" data-study-copy="warpageModel">直徑 20 mm，400 µm 矽與 300 µm 玻璃完全接合。由無應力的 105 °C 均勻冷卻至 25 °C。三組係數皆為假設值，中心位移均朝矽側。</p>
             <a class="study-source" href="https://arxiv.org/abs/1802.02559" target="_blank" rel="noopener" data-study-copy="warpageReference">雙層材料的熱應力模型文獻</a>
             <p class="study-note" data-study-copy="aoiFocus">AOI 若對焦在邊緣，第二組圓片中心會偏離焦平面 4.52 µm。請與鏡頭在該方向的可接受離焦量比較。實際裝夾可能改變板形。</p>
-            <a class="study-source" href="aoi.html#aoi-simulations" data-copy="aoiBack">查看 AOI 對位與對焦應用</a>
+            <a class="study-source" href="#aoi-simulations" data-copy="aoiBack">查看 AOI 模擬工程服務</a>
           </div>
         </div>
       </article>

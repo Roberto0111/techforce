@@ -35,7 +35,7 @@
     card.querySelector(".case-download").href = "cases/" + (data.scriptFile || data.id + ".py");
     if (data.id === "bending") {
       const application = document.createElement("a");
-      application.href = "aoi.html#aoi-simulations";
+      application.href = "#aoi-simulations";
       application.className = "case-application";
       application.dataset.copy = "aoiBack";
       card.append(application);

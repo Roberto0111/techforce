@@ -18,11 +18,21 @@
     window.addEventListener("hashchange", followLegacyLink);
   }
 
+  // Older AOI links pointed to the studies on the inspection page.
+  if (document.getElementById("aoi") && location.hash === "#aoi-simulations") {
+    location.replace("simulation.html#aoi-simulations");
+    return;
+  }
+
   const phrases = {
     zh: {
-      aoiSimLink: "查看對位與對焦模擬",
-      aoiSimTitle: "AOI 對位與對焦",
-      aoiSimScope: "用三個通用算例，估算影像中的位置偏移或工件與鏡頭之間的距離變化。實機判讀需要相機校正值、鏡頭景深與裝夾條件。",
+      aoiInputs: "建模資料",
+      aoiInputsText: "依分析項目提供工件與支架尺寸、材料、裝夾方式、溫度或載荷，以及相機校正值、鏡頭景深與允許的對位誤差。",
+      aoiOutputs: "分析結果",
+      aoiOutputsText: "可提供變形分布圖、標記偏移量（µm 與像素）及離焦量，並標出可能超出容許範圍的位置，供設計調整與實機驗證。",
+      aoiExamples: "通用算例",
+      aoiSimLink: "AOI 模擬工程服務",
+      aoiSimScope: "TechForce 可依您的 AOI 檢測條件建立熱與結構模型，協助比較工件固定方式或鏡頭支架設計，評估哪個方案能讓標記維持對位、檢測表面保持在景深內。",
       aoiThermal: "升溫後，標記會移動幾個像素？",
       aoiThermalDesc: "以銅片自由端的標記為例，調整溫升和每像素對應的實際長度，估算標記在影像中移動的距離。",
       aoiThermalLink: "計算熱變形與像素偏移",
@@ -32,11 +42,11 @@
       aoiBeam: "橫樑受力，鏡頭會移動多少？",
       aoiBeamDesc: "假設鏡頭固定在橫樑中央、載台靜止，可用跨中撓度估算工作距離的變化。連結採用接合機橫樑作為示例。",
       aoiBeamLink: "查看橫樑撓度與應力",
-      aoiBack: "查看 AOI 對位與對焦應用",
+      aoiBack: "查看 AOI 模擬工程服務",
       inspectionNav: "AOI 檢測機",
       inspectionNote: "檢測與複判方法",
       inspectionTitle: "AOI 檢測機",
-      inspectionIntro: "晶粒邊角的暗區，是崩邊還是反光？比較不同照明角度下的影像，標出疑似缺陷的位置，再用顯微鏡複查，統計漏檢與誤報。",
+      inspectionIntro: "TechForce 為 AOI 檢測機提供模擬工程服務。當影像中的對位標記偏移，或工件局部失焦時，我們可依您的工件與機台條件，分析升溫、工件翹曲與機架變形的影響。",
       inspectionCaption: "概念圖 · 檢測鏡頭與晶圓載台",
       placerNav: "固晶機",
       bonderZoom: "放大整機圖",
@@ -78,9 +88,13 @@
       thermalAlt:"透明上蓋下方的鑽石板剖面，可見平行微流道。", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt: "TechForce 固晶機斜前方概念圖，可見前方操作面板與透明機罩內的工作區。"
     },
     en: {
-      aoiSimLink: "Explore alignment and focus",
-      aoiSimTitle: "AOI alignment and focus",
-      aoiSimScope: "These three generic studies explore image shift and changes in lens-to-part distance. To apply them to an inspection station, use its camera calibration, depth of field and fixture conditions.",
+      aoiInputs: "Model inputs",
+      aoiInputsText: "Depending on the analysis, inputs include part and mount geometry, materials, fixtures, temperatures or loads, camera calibration, depth of field and alignment tolerance.",
+      aoiOutputs: "Analysis outputs",
+      aoiOutputsText: "Outputs can include deformation maps, mark shift in micrometers and pixels, and defocus. We flag locations that may fall outside tolerance to guide design changes and machine tests.",
+      aoiExamples: "Illustrative studies",
+      aoiSimLink: "AOI simulation services",
+      aoiSimScope: "TechForce can build thermal and structural models for your AOI setup. We compare workholding or camera mount designs to assess which ones keep alignment marks in position and the inspection surface within the depth of field.",
       aoiThermal: "How many pixels does a mark shift as it warms?",
       aoiThermalDesc: "Vary the temperature rise and the calibrated distance per pixel to estimate how far a mark at the free end of a copper strip moves in the image.",
       aoiThermalLink: "Calculate thermal image shift",
@@ -90,11 +104,11 @@
       aoiBeam: "How far does a supported lens move?",
       aoiBeamDesc: "If the lens sits at midspan and the stage stays fixed, beam deflection estimates the change in working distance. This example uses a bonding-machine crossbeam.",
       aoiBeamLink: "View deflection and stress",
-      aoiBack: "View AOI alignment and focus applications",
+      aoiBack: "View AOI simulation services",
       inspectionNav: "AOI inspection",
       inspectionNote: "Inspection and review method",
       inspectionTitle: "Automated optical inspection (AOI)",
-      inspectionIntro: "Is a dark corner a chip in the die or a reflection? Compare images taken under different lighting angles, flag suspect locations and use microscope review to count missed defects and false alarms.",
+      inspectionIntro: "TechForce offers engineering simulation services for AOI systems. If alignment marks shift in the image or part of the inspection surface falls out of focus, we can model your setup to assess the effects of heating, part warpage and frame deflection.",
       inspectionCaption: "Concept rendering · Inspection optics and wafer stage",
       placerNav: "Die bonder",
       bonderZoom: "Enlarge machine view",
