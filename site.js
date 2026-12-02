@@ -1,6 +1,23 @@
 (() => {
   "use strict";
 
+  // Preserve links shared before the topic pages were split out.
+  if (document.getElementById("research")) {
+    const pages = new Map([
+      ["#aoi", "aoi.html"], ["#die-bonder", "die-bonder.html"],
+      ["#diamond-bonding", "diamond-bonding.html"], ["#physical-ai", "simulation.html"]
+    ]);
+    function followLegacyLink() {
+      const hash = location.hash;
+      if (pages.has(hash)) location.replace(pages.get(hash));
+      else if (/^#(engineering-cases|simulation-studies|flow-lab|case-[a-z]+)$/.test(hash)) {
+        location.replace("simulation.html" + hash);
+      }
+    }
+    followLegacyLink();
+    window.addEventListener("hashchange", followLegacyLink);
+  }
+
   const phrases = {
     zh: {
       inspectionNav: "AOI 檢測機",
@@ -21,23 +38,23 @@
       diamondTitle: "微流道與鑽石接合",
       diamondIntro: "這個散熱構想讓晶片熱點的熱量先沿鑽石均熱片擴散，再由微流道內的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。",
       diamondCaption: "概念圖 · 晶片、鑽石均熱片與微流道冷板",
-      physicalNav: "Physical AI Modeling",
+      physicalNav: "模擬 · Physical AI Modeling",
       physicalNote: "熱流建模研究",
       physicsCases: "開源模擬算例",
-      studyLink: "模擬與設計最佳化",
-      physicalTitle: "Physical AI Modeling",
+      physicalTitle: "工程模擬",
       physicalIntro: "能否快速預測新設計的熱點？我們規劃用幾何、功率與流量的模擬資料訓練代理模型，以能量守恆檢查預測，再用未參與訓練的工況與實測溫度驗證。下方公開算例提供物理模型基準。",
       physicalCaption: "概念圖 · 風冷機箱表面溫度分布",
-      moreNav: "更多",
+      allTopics: "全部主題", inspectionShort: "AOI", placerShort: "植片機",
+      diamondShort: "微流道與鑽石接合", physicalShort: "模擬",
       aoiAlt: "晶圓載台上方的光學檢測鏡頭與環形照明",
-      title:"Techforce｜先進製造研究", skip:"跳到技術探索", researchNav:"技術探索", casesNav:"工程算例", casesHeading:"開源模擬算例",
-      casesDeck:"四個工程模型，從流道壓降到機台彎曲應力。每張結果圖都附計算條件、開源參考和可下載的 Python 程式。", studiesNav:"模擬圖輯", studiesLink:"查看熱變形、熱翹曲與設計最佳化圖輯", labNav:"流道設計室", aboutNav:"關於 Techforce",
+      title:"Techforce｜先進製造研究", skip:"跳至主要內容", researchNav:"選擇技術主題", casesHeading:"開源模擬算例",
+      casesDeck:"四個工程模型，從流道壓降到機台彎曲應力。每張結果圖都附計算條件、開源參考和可下載的 Python 程式。", studiesNav:"模擬圖輯", studiesLink:"查看熱變形、熱翹曲與設計最佳化圖輯", labNav:"流道設計室",
       heroIntro:"從晶粒檢測與植片，到鑽石散熱與物理建模。", explore:"探索技術", heroCaption:"微流道散熱組件 · 概念示意",
       labDeck:"同樣一塊冷板，冷卻液可以走哪幾條路？切換配置，跟著流動示意比較三種設計。",
       schematic:"冷板流路示意", aboutTitle:"關於 Techforce", aboutBody:"Techforce 研究半導體製造中的光學檢測、晶粒定位與接合散熱。我們從設備動作和材料界面建立物理模型，規劃如何用影像、溫度與位移量測驗證預測。",
       figureNote:"研發概念圖示意設備與組件的形狀，尺寸與層厚僅供參考。工程算例的結果圖依各案例所列的模型條件計算。", top:"回到頁首",
-      navLabel:"主選單", menuOpen:"開啟選單", menuClose:"收合選單", close:"關閉專題", modes:"選擇流道幾何", next:"下一個專題", question:"設計問題", approach:"研究方法", verify:"如何驗證",
-      thermalAlt:"透明上蓋與微流道散熱板的分解概念圖", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt:"精密接合開發設備概念圖", pause:"暫停文字帶", play:"播放文字帶"
+      navLabel:"主選單", close:"關閉專題", modes:"選擇流道幾何", question:"設計問題", approach:"研究方法", verify:"如何驗證",
+      thermalAlt:"透明上蓋與微流道散熱板的分解概念圖", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt:"精密接合開發設備概念圖"
     },
     en: {
       inspectionNav: "AOI inspection",
@@ -58,23 +75,23 @@
       diamondTitle: "Microchannels & diamond bonding",
       diamondIntro: "In this cooling concept, a diamond layer spreads heat from a die hot spot before coolant in the microchannels carries it away. The design must account for thermal resistance at the bond, channel pressure loss and warpage after cooldown.",
       diamondCaption: "Concept rendering · Die, diamond heat spreader and microchannel cold plate",
-      physicalNav: "Physical AI Modeling",
+      physicalNav: "Simulation",
       physicalNote: "Thermal modeling",
       physicsCases: "Simulation cases",
-      studyLink: "Design optimization",
-      physicalTitle: "Physical AI Modeling",
+      physicalTitle: "Engineering simulation",
       physicalIntro: "Could a model predict hot spots in a new design? We propose training a surrogate on simulations that vary geometry, power and flow. We would check energy balance and test predictions against held-out conditions and measured temperatures. The public studies provide physics-based baselines.",
       physicalCaption: "Concept rendering · Surface temperatures in a fan-cooled enclosure",
-      moreNav: "More",
+      allTopics: "All topics", inspectionShort: "AOI", placerShort: "Die bonder",
+      diamondShort: "Bonding", physicalShort: "Simulation",
       aoiAlt: "Inspection lens and ring illumination above a wafer stage",
-      title:"Techforce | Advanced Manufacturing", skip:"Skip to research", researchNav:"Research", casesNav:"Case studies", casesHeading:"Open-source simulation studies",
-      casesDeck:"Four engineering models span channel pressure loss, package temperatures, post-bond warpage and frame bending. Each figure includes the model conditions, an open-source reference and a downloadable Python calculation.", studiesNav:"Simulation studies", studiesLink:"Explore thermal deformation, warpage and design optimization", labNav:"Flow design lab", aboutNav:"About Techforce",
+      title:"Techforce | Advanced Manufacturing", skip:"Skip to content", researchNav:"Choose a research area", casesHeading:"Open-source simulation studies",
+      casesDeck:"Four engineering models span channel pressure loss, package temperatures, post-bond warpage and frame bending. Each figure includes the model conditions, an open-source reference and a downloadable Python calculation.", studiesNav:"Simulation studies", studiesLink:"Explore thermal deformation, warpage and design optimization", labNav:"Flow design lab",
       heroIntro:"Explore die inspection and placement, diamond cooling and physical modeling.", explore:"Explore research", heroCaption:"Exploded view · concept rendering",
       labDeck:"How many ways can coolant cross a cold plate? Switch layouts and follow the flow through three candidate designs.",
       schematic:"Cold plate flow paths", aboutTitle:"About Techforce", aboutBody:"Techforce studies optical inspection, die placement and heat transfer across bonded interfaces. We model machine motion and material layers, then plan tests using images, temperatures and displacement measurements.",
       figureNote:"Concept renderings illustrate equipment and component geometry. The engineering case figures use the model conditions specified for each calculation.", top:"Back to top",
-      navLabel:"Main navigation", menuOpen:"Open menu", menuClose:"Close menu", close:"Close research note", modes:"Choose a channel layout", next:"Next research note", question:"Design question", approach:"Research approach", verify:"How to test it",
-      thermalAlt:"Exploded concept of a microchannel plate with a transparent cover", simulationAlt:"Conceptual surface temperature distribution inside a fan-cooled electronics enclosure", automationAlt:"Proposed precision bonding development station", pause:"Pause the ticker", play:"Play the ticker"
+      navLabel:"Main navigation", close:"Close research note", modes:"Choose a channel layout", question:"Design question", approach:"Research approach", verify:"How to test it",
+      thermalAlt:"Exploded concept of a microchannel plate with a transparent cover", simulationAlt:"Conceptual surface temperature distribution inside a fan-cooled electronics enclosure", automationAlt:"Proposed precision bonding development station"
     }
   };
 
@@ -85,33 +102,13 @@
   ];
 
   const find = (selector) => document.querySelector(selector);
-  const header = find(".header");
-  const more = find(".nav-more");
-  const menu = find(".menu-toggle");
   const dialog = find("#topic-dialog");
-  const ticker = find(".ticker");
-  const tickerButton = document.createElement("button");
-  tickerButton.type = "button";
-  tickerButton.className = "ticker-control";
-  ticker.append(tickerButton);
+  const area = find(".area");
+  const simulation = find("#engineering-cases");
   let language = "zh";
   try { if (localStorage.getItem("techforce-language") === "en") language = "en"; } catch {}
   let selectedMode = modes[0];
-  let selectedTopic = null;
-  let tickerPaused = false;
   const t = (key) => phrases[language][key];
-
-  function setMenu(open) {
-    if (!open) more.open = false;
-    header.classList.toggle("menu-open", open);
-    menu.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-label", t(open ? "menuClose" : "menuOpen"));
-  }
-  function updateTicker() {
-    ticker.classList.toggle("is-paused", tickerPaused);
-    tickerButton.setAttribute("aria-label", t(tickerPaused ? "play" : "pause"));
-    tickerButton.title = t(tickerPaused ? "play" : "pause");
-  }
 
   document.querySelectorAll("[data-topic]").forEach(button => {
     const topic = window.techTopics.find(item => item.id === button.dataset.topic);
@@ -119,13 +116,11 @@
   });
 
   function showTopic(topic) {
-    selectedTopic = topic;
     find("#detail-image").src = "assets/" + topic.id + ".webp";
     find("#detail-image").alt = t(topic.id + "Alt");
     find("#detail-category").textContent = topic.category[language];
     find("#detail-title").textContent = topic.title[language];
     find("#detail-intro").textContent = topic.intro[language];
-    find(".study-entry").hidden = topic.id !== "simulation";
     const sections = find("#detail-sections");
     sections.replaceChildren();
     for (const key of ["question", "approach", "verify"]) {
@@ -137,8 +132,6 @@
       section.append(heading, text);
       sections.append(section);
     }
-    const next = window.techTopics[(window.techTopics.indexOf(topic) + 1) % window.techTopics.length];
-    find(".next-topic").textContent = t("next") + " · " + next.title[language];
     if (!dialog.open) dialog.showModal();
     find(".dialog-body").scrollTop = 0;
     find(".close").focus({preventScroll:true});
@@ -175,57 +168,45 @@
 
   function updateLanguage() {
     document.documentElement.lang = language === "zh" ? "zh-Hant" : "en";
-    document.title = t("title");
-    document.querySelector('meta[name="description"]').content = t("heroIntro");
     document.querySelectorAll("[data-copy]").forEach(el => {el.textContent = t(el.dataset.copy);});
     document.querySelectorAll("[data-lang]").forEach(el => {
       el.setAttribute("aria-pressed", String(el.dataset.lang === language));
     });
     find("#nav").setAttribute("aria-label", t("navLabel"));
-    find(".close").setAttribute("aria-label", t("close"));
-    setMenu(false);
-    updateTicker();
-    drawModeChoices();
-    window.updateSimulationStudies(language);
-    window.updateEngineeringCases(language);
+    document.title = area ? area.querySelector("h1").textContent + " | Techforce" : t("title");
+    find('meta[name="description"]').content = area ? area.querySelector(".area-intro").textContent : t("heroIntro");
+    if (dialog) find(".close").setAttribute("aria-label", t("close"));
+    if (simulation) {
+      drawModeChoices();
+      window.updateSimulationStudies(language);
+      window.updateEngineeringCases(language);
+    }
   }
 
-  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") === "false"));
-  document.addEventListener("click", event => {
-    if (!more.contains(event.target)) more.open = false;
-    if (!header.contains(event.target) && header.classList.contains("menu-open")) setMenu(false);
-  });
-  header.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-    if (more.open) {
-      more.open = false;
-      more.querySelector("summary").focus();
-    } else if (header.classList.contains("menu-open")) {
-      setMenu(false);
-      menu.focus();
-    }
-  });
-  matchMedia("(min-width:1101px)").addEventListener("change", () => setMenu(false));
-  tickerButton.addEventListener("click", () => {tickerPaused = !tickerPaused;updateTicker();});
   document.querySelectorAll("[data-lang]").forEach(button => button.addEventListener("click", () => {
     language = button.dataset.lang;
     try {localStorage.setItem("techforce-language", language);} catch {}
     updateLanguage();
   }));
-  find(".study-entry").addEventListener("click", () => {
+  find(".study-entry")?.addEventListener("click", () => {
     dialog.close();
     find('.study-tabs [aria-selected="true"]').focus({preventScroll:true});
   });
-  find(".close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", event => {
+  find(".close")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
-  find(".next-topic").addEventListener("click", () => {
-    const nextIndex = (window.techTopics.indexOf(selectedTopic) + 1) % window.techTopics.length;
-    showTopic(window.techTopics[nextIndex]);
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    try {
+      const saved = localStorage.getItem("techforce-language");
+      if (saved && saved !== language) {
+        language = saved === "en" ? "en" : "zh";
+        updateLanguage();
+      }
+    } catch {}
   });
   updateLanguage();
 })();

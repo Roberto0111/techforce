@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <meta name="description" content="能否快速預測新設計的熱點？我們規劃用幾何、功率與流量的模擬資料訓練代理模型，以能量守恆檢查預測，再用未參與訓練的工況與實測溫度驗證。下方公開算例提供物理模型基準。">
+  <title>工程模擬 | Techforce</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/simulation.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=pages">
+  <script defer src="topics.js?v=pages"></script>
+  <script defer src="flow-diagram.js"></script>
+  <script defer src="simulation-studies.js"></script>
+  <script defer src="case-data.js"></script>
+  <script defer src="engineering-cases.js"></script>
+  <script defer src="site.js?v=pages"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-copy="skip">跳至主要內容</a>
+<header class="header">
+  <div class="container nav-row">
+    <a class="wordmark" href="./" aria-label="Techforce"><span class="brand-mark" aria-hidden="true"></span>Techforce</a>
+    <nav class="nav" id="nav" aria-label="主選單">
+      <a href="aoi.html"><span class="nav-long" data-copy="inspectionNav">AOI 檢測機</span><span class="nav-short" data-copy="inspectionShort">AOI</span></a>
+      <a href="die-bonder.html"><span class="nav-long" data-copy="placerNav">植片機</span><span class="nav-short" data-copy="placerShort">植片機</span></a>
+      <a href="diamond-bonding.html"><span class="nav-long" data-copy="diamondNav">微流道與鑽石接合</span><span class="nav-short" data-copy="diamondShort">微流道與鑽石接合</span></a>
+      <a href="simulation.html" aria-current="page"><span class="nav-long" data-copy="physicalNav">模擬 · Physical AI Modeling</span><span class="nav-short" data-copy="physicalShort">模擬</span></a>
+    </nav>
+    <div class="nav-tools">
+      <div class="languages" role="group" aria-label="Language / 語言">
+        <button type="button" data-lang="zh" aria-label="繁體中文" aria-pressed="true">中</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container subject">
+    <a class="all-topics" href="./#research" data-copy="allTopics">全部主題</a>
+    <section class="area" id="physical-ai" aria-labelledby="physical-ai-title">
+      <div class="area-text">
+        <p class="eyebrow" lang="en">Physical AI Modeling</p>
+        <h1 id="physical-ai-title" data-copy="physicalTitle">工程模擬</h1>
+        <p class="area-intro" data-copy="physicalIntro">能否快速預測新設計的熱點？我們規劃用幾何、功率與流量的模擬資料訓練代理模型，以能量守恆檢查預測，再用未參與訓練的工況與實測溫度驗證。下方公開算例提供物理模型基準。</p>
+        <div class="area-links">
+          <button type="button" aria-haspopup="dialog" data-topic="simulation" data-copy="physicalNote">熱流建模研究</button>
+          <a href="#engineering-cases" data-copy="physicsCases">開源模擬算例</a>
+          <a href="#simulation-studies" data-copy="studiesNav">模擬圖輯</a>
+          <a href="#flow-lab" data-copy="labNav">流道設計室</a>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/simulation.webp" width="1500" height="1000" fetchpriority="high" alt="">
+        <figcaption data-copy="physicalCaption">概念圖 · 風冷機箱表面溫度分布</figcaption>
+      </figure>
+    </section>
+  </div>
+  <section id="engineering-cases" class="engineering-cases section" aria-labelledby="cases-heading">
+    <div class="container">
+      <div class="section-heading">
+        <div><p class="eyebrow"><i></i>Engineering case studies</p><h2 id="cases-heading" data-copy="casesHeading">開源模擬算例</h2></div>
+        <p class="section-deck" data-copy="casesDeck">四個工程模型，從流道壓降到機台彎曲應力。每張結果圖都附計算條件、開源參考和可下載的 Python 程式。</p>
+      </div>
+      <div id="engineering-case-grid" class="engineering-case-grid"></div>
+      <template id="engineering-case-template">
+        <article class="engineering-case">
+          <h3 class="case-title"></h3>
+          <a class="case-figure" target="_blank" rel="noopener"><img width="1536" height="1024" loading="lazy"></a>
+          <p class="case-result"></p>
+          <details class="case-details">
+            <summary></summary>
+            <dl>
+              <dt class="conditions-label"></dt><dd class="case-conditions"></dd>
+              <dt class="scope-label"></dt><dd class="case-scope"></dd>
+              <dt class="reference-label"></dt><dd><a class="case-reference" target="_blank" rel="noopener"></a></dd>
+            </dl>
+            <a class="case-download" download></a>
+          </details>
+        </article>
+      </template>
+    </div>
+  </section>
+  <section id="simulation-studies" class="studies section" aria-labelledby="studies-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><p class="eyebrow"><i></i>Simulation studies</p><h2 id="studies-title" data-study-copy="heading">模擬與設計最佳化</h2></div>
+        <p class="section-deck" data-study-copy="deck">三張 AI 生成的定性場圖，以色階呈現銅片伸長、接合圓片翹曲，以及微流道內的冷卻液升溫。</p>
+      </div>
+      <div class="study-tabs" role="tablist" aria-labelledby="studies-title">
+        <button type="button" id="tab-deformation" role="tab" aria-selected="true" aria-controls="study-deformation"><img src="assets/deformation-field.webp" alt="" width="72" height="48" loading="lazy"><span data-study-copy="tabDeformation">熱變形</span></button>
+        <button type="button" id="tab-warpage" role="tab" aria-selected="false" aria-controls="study-warpage" tabindex="-1"><img src="assets/warpage-field.webp" alt="" width="72" height="48" loading="lazy"><span data-study-copy="tabWarpage">熱翹曲</span></button>
+        <button type="button" id="tab-optimal" role="tab" aria-selected="false" aria-controls="study-optimal" tabindex="-1"><img src="assets/optimal-field.webp" alt="" width="72" height="48" loading="lazy"><span data-study-copy="tabOptimal">模型設計最佳化</span></button>
+      </div>
+      <article id="study-deformation" class="study" role="tabpanel" aria-labelledby="tab-deformation">
+        <figure class="study-figure">
+          <a class="render-link" href="assets/deformation-field.webp" target="_blank" rel="noopener"><img src="assets/deformation-field.webp" alt="銅片網格由藍色定位端漸變至紅色自由端，顯示逐漸增加的軸向位移。" data-study-alt="deformationAlt" width="1536" height="1024" loading="lazy"></a>
+          <figcaption>
+            <p data-study-copy="deformationCaption">顏色表示沿銅片長軸的位移。以左端為定位基準，越靠近右側自由端，累積的伸長量越大。圖中位移已放大。</p>
+            <div class="figure-links"><a href="assets/deformation-field.webp" target="_blank" rel="noopener" data-study-copy="fullSize">開啟原尺寸圖</a><a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.thermal_actuator_tem_parameterized/thermal_actuator_tem_parameterized.html#756488" target="_blank" rel="noopener" data-study-copy="deformationVisualReference">參考圖 · COMSOL 熱致動器位移圖（圖 6）</a></div>
+          </figcaption>
+        </figure>
+        <div class="study-text">
+          <p class="eyebrow">Thermal deformation</p>
+          <h3 data-study-copy="deformationTitle">銅片升溫，端面會移動多遠？</h3>
+          <p data-study-copy="deformationBody">把一端作為定位基準，讓另一端自由伸長。均勻加熱時，材料的膨脹係數、初始長度和溫升共同決定需要預留的間隙。</p>
+          <div class="study-readout">
+            <div class="expansion-result"><span data-study-copy="expansion">自由伸長量</span><output id="expansion-value" for="temperature-rise">51 µm</output></div>
+            <div class="temperature-label"><label for="temperature-rise" data-study-copy="rise">調整溫升</label><output for="temperature-rise" id="temperature-value">60 K</output></div>
+            <input type="range" min="0" max="100" value="60" id="temperature-rise">
+            <p class="study-note" data-study-copy="deformationModel">線性算例採用 50 mm 長的銅片，假設膨脹係數固定為 17 ppm/K。自由伸長量 ΔL = αL₀ΔT。</p>
+          </div>
+        </div>
+      </article>
+      <article id="study-warpage" class="study" role="tabpanel" aria-labelledby="tab-warpage" hidden>
+        <figure class="study-figure">
+          <a class="render-link" href="assets/warpage-field.webp" target="_blank" rel="noopener"><img src="assets/warpage-field.webp" alt="圓形接合片的網格從藍色邊緣過渡到紅色中心，顯示中心相對邊緣平面的面外位移量最大。" data-study-alt="warpageAlt" width="1536" height="1024" loading="lazy"></a>
+          <figcaption>
+            <p data-study-copy="warpageCaption">以圓片邊緣平面為基準。沿藍色外緣往紅色圓心看，朝矽側的面外位移量逐漸增加。圖中曲率已放大。</p>
+            <div class="figure-links"><a href="assets/warpage-field.webp" target="_blank" rel="noopener" data-study-copy="fullSize">開啟原尺寸圖</a><a href="https://doc.comsol.com/6.3/doc/com.comsol.help.models.compmat.heating_circuit_layered/heating_circuit_layered.html#873959" target="_blank" rel="noopener" data-study-copy="warpageVisualReference">參考圖 · COMSOL 分層玻璃板翹曲圖（圖 11）</a></div>
+          </figcaption>
+        </figure>
+        <div class="study-text">
+          <p class="eyebrow">Thermal warpage</p>
+          <h3 data-study-copy="warpageTitle">接合片冷卻後，還能保持多平？</h3>
+          <p data-study-copy="warpageBody">矽與玻璃接合後，冷卻時收縮量不同，整片便會彎曲。固定尺寸與剛性，只改變玻璃的熱膨脹係數，就能比較中心相對邊緣平面的位移。</p>
+          <div class="study-readout">
+            <table class="bow-table"><caption data-study-copy="bowCaption">自由圓片的解析模型預測</caption><thead><tr><th scope="col" data-study-copy="glassCte">玻璃膨脹係數</th><th scope="col" data-study-copy="centerBow">中心翹曲量</th></tr></thead>
+              <tbody><tr><td>3.1 ppm/K</td><td>1.51 µm</td></tr><tr><td>3.5 ppm/K</td><td>4.52 µm</td></tr><tr><td>4.0 ppm/K</td><td>8.28 µm</td></tr></tbody></table>
+            <p class="study-note" data-study-copy="warpageModel">直徑 20 mm，400 µm 矽與 300 µm 玻璃完全接合。由無應力的 105 °C 均勻冷卻至 25 °C。三組係數皆為假設值，中心位移均朝矽側。</p>
+            <a class="study-source" href="https://arxiv.org/abs/1802.02559" target="_blank" rel="noopener" data-study-copy="warpageReference">雙層材料的熱應力模型文獻</a>
+          </div>
+        </div>
+      </article>
+      <article id="study-optimal" class="study" role="tabpanel" aria-labelledby="tab-optimal" hidden>
+        <figure class="study-figure">
+          <a class="render-link" href="assets/optimal-field.webp" target="_blank" rel="noopener"><img src="assets/optimal-field.webp" alt="三種流道節距由疏至密排列，每種都從上方藍色入口漸變至下方紅色出口，灰色為固體壁。" data-study-alt="optimalAlt" width="1536" height="1024" loading="lazy"></a>
+          <figcaption>
+            <p data-study-copy="optimalCaption">由左至右是疏、中、密三種流道。灰色為固體壁，通道中的顏色示意冷卻液從入口（藍）到出口（紅）的升溫。三圖共用定性色序，實際溫度與壓降需分別求解。</p>
+            <div class="figure-links"><a href="assets/optimal-field.webp" target="_blank" rel="noopener" data-study-copy="fullSize">開啟原尺寸圖</a><a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.microchannel_heat_sink/microchannel_heat_sink.html#560196" target="_blank" rel="noopener" data-study-copy="optimalVisualReference">參考圖 · COMSOL 微流道散熱器溫度場（圖 4）</a></div>
+          </figcaption>
+        </figure>
+        <div class="study-text">
+          <p class="eyebrow">Optimal Modeling Design</p>
+          <h3 data-study-copy="optimalTitle">流道要多密，才值得多用一點泵壓？</h3>
+          <p data-study-copy="optimalBody">固定熱源功率、入口溫度與流量，再改變流道節距。每個方案都計算晶片最高溫與冷板壓降，便能看出每降低一點溫度，要付出多少泵送代價。</p>
+          <dl class="design-review study-readout">
+            <div><dt data-study-copy="designVariable">設計變數</dt><dd data-study-copy="variableText">流道節距與對應壁厚</dd></div>
+            <div><dt data-study-copy="screen">可行條件</dt><dd data-study-copy="screenText">最小可加工壁厚、泵浦可提供的壓差</dd></div>
+            <div><dt data-study-copy="decision">選樣驗證</dt><dd data-study-copy="decisionText">從可加工的方案中，保留在溫度或壓降上各有優勢的設計，再製作試片量測。</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="flow-lab" class="lab section">
+    <div class="container lab-grid">
+      <div class="lab-copy">
+        <p class="eyebrow"><i></i>Flow design lab</p>
+        <h2 data-copy="labNav">流道設計室</h2>
+        <p class="lab-deck" data-copy="labDeck">同樣一塊冷板，冷卻液可以走哪幾條路？切換配置，跟著流動示意比較三種設計。</p>
+        <div class="mode-list" role="group" aria-label="流道幾何"></div>
+      </div>
+      <div class="lab-panel">
+        <div class="panel-bar"><span class="eyebrow"><i></i><span data-copy="schematic">冷板流路示意</span></span><span class="view-label">TOP VIEW</span></div>
+        <canvas id="flow-canvas" role="img" aria-label="平行流道俯視示意"></canvas>
+        <div class="diagram-caption" aria-live="polite"><h3 id="mode-title"></h3><p id="mode-detail"></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-row"><a class="wordmark" href="./" aria-label="Techforce"><span class="brand-mark" aria-hidden="true"></span>Techforce</a><a class="top-link" href="#top" data-copy="top">回到頁首</a></div></footer>
+<dialog id="topic-dialog" aria-labelledby="detail-title">
+  <div class="dialog-head"><span class="eyebrow"><i></i>Research notes</span><button type="button" class="close" aria-label="關閉"><span></span></button></div>
+  <div class="dialog-body" tabindex="0"><div class="dialog-image"><img id="detail-image" alt=""></div><div class="dialog-text"><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><p class="detail-intro" id="detail-intro"></p><div id="detail-sections"></div><a class="study-entry" href="#simulation-studies" data-copy="studiesLink">查看熱變形、熱翹曲與設計最佳化圖輯</a></div></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <meta name="description" content="晶粒邊角的暗區，是崩邊還是反光？比較不同照明角度下的影像，標出疑似缺陷的位置，再用顯微鏡複查，統計漏檢與誤報。">
+  <title>AOI 檢測機 | Techforce</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/aoi.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=pages">
+  <script defer src="topics.js?v=pages"></script>
+  <script defer src="site.js?v=pages"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-copy="skip">跳至主要內容</a>
+<header class="header">
+  <div class="container nav-row">
+    <a class="wordmark" href="./" aria-label="Techforce"><span class="brand-mark" aria-hidden="true"></span>Techforce</a>
+    <nav class="nav" id="nav" aria-label="主選單">
+      <a href="aoi.html" aria-current="page"><span class="nav-long" data-copy="inspectionNav">AOI 檢測機</span><span class="nav-short" data-copy="inspectionShort">AOI</span></a>
+      <a href="die-bonder.html"><span class="nav-long" data-copy="placerNav">植片機</span><span class="nav-short" data-copy="placerShort">植片機</span></a>
+      <a href="diamond-bonding.html"><span class="nav-long" data-copy="diamondNav">微流道與鑽石接合</span><span class="nav-short" data-copy="diamondShort">微流道與鑽石接合</span></a>
+      <a href="simulation.html"><span class="nav-long" data-copy="physicalNav">模擬 · Physical AI Modeling</span><span class="nav-short" data-copy="physicalShort">模擬</span></a>
+    </nav>
+    <div class="nav-tools">
+      <div class="languages" role="group" aria-label="Language / 語言">
+        <button type="button" data-lang="zh" aria-label="繁體中文" aria-pressed="true">中</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container subject">
+    <a class="all-topics" href="./#research" data-copy="allTopics">全部主題</a>
+    <section class="area" id="aoi" aria-labelledby="aoi-title">
+      <div class="area-text">
+        <p class="eyebrow" lang="en">Machine vision</p>
+        <h1 id="aoi-title" data-copy="inspectionTitle">AOI 檢測機</h1>
+        <p class="area-intro" data-copy="inspectionIntro">晶粒邊角的暗區，是崩邊還是反光？比較不同照明角度下的影像，標出疑似缺陷的位置，再用顯微鏡複查，統計漏檢與誤報。</p>
+        <div class="area-links">
+          <button type="button" aria-haspopup="dialog" data-topic="aoi" data-copy="inspectionNote">檢測與複判方法</button>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/aoi.webp" width="1500" height="1000" fetchpriority="high" alt="">
+        <figcaption data-copy="inspectionCaption">概念圖 · 檢測鏡頭與晶圓載台</figcaption>
+      </figure>
+    </section>
+  </div>
+</main>
+<footer><div class="container footer-row"><a class="wordmark" href="./" aria-label="Techforce"><span class="brand-mark" aria-hidden="true"></span>Techforce</a><a class="top-link" href="#top" data-copy="top">回到頁首</a></div></footer>
+<dialog id="topic-dialog" aria-labelledby="detail-title">
+  <div class="dialog-head"><span class="eyebrow"><i></i>Research notes</span><button type="button" class="close" aria-label="關閉"><span></span></button></div>
+  <div class="dialog-body" tabindex="0"><div class="dialog-image"><img id="detail-image" alt=""></div><div class="dialog-text"><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><p class="detail-intro" id="detail-intro"></p><div id="detail-sections"></div></div></div>
+</dialog>
+</body>
+</html>
