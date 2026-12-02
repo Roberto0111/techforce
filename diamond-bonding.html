@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101112">
-  <meta name="description" content="這個散熱構想讓晶片熱點的熱量先沿鑽石均熱片擴散，再由微流道內的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。">
-  <title>微流道與鑽石接合 | Techforce</title>
+  <meta name="description" content="這個設計在鑽石板上開出平行微流道，再用上蓋封住流道。晶片接合在鑽石板底面，熱量經鑽石傳到流道壁，由流過的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。">
+  <title>微流道與鑽石接合 | TechForce</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/diamond.webp">
+  <link rel="preload" as="image" href="assets/diamond.webp?v=diamond">
   <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=pages">
-  <script defer src="topics.js?v=pages"></script>
-  <script defer src="site.js?v=pages"></script>
+  <script defer src="topics.js?v=diamond"></script>
+  <script defer src="site.js?v=diamond"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-copy="skip">跳至主要內容</a>
 <header class="header">
   <div class="container nav-row">
-    <a class="wordmark" href="./" aria-label="Techforce"><span class="brand-mark" aria-hidden="true"></span>Techforce</a>
+    <a class="wordmark" href="./" aria-label="TechForce"><span class="brand-mark" aria-hidden="true"></span>TechForce</a>
     <nav class="nav" id="nav" aria-label="主選單">
       <a href="aoi.html"><span class="nav-long" data-copy="inspectionNav">AOI 檢測機</span><span class="nav-short" data-copy="inspectionShort">AOI</span></a>
-      <a href="die-bonder.html"><span class="nav-long" data-copy="placerNav">植片機</span><span class="nav-short" data-copy="placerShort">植片機</span></a>
+      <a href="die-bonder.html"><span class="nav-long" data-copy="placerNav">固晶機</span><span class="nav-short" data-copy="placerShort">固晶機</span></a>
       <a href="diamond-bonding.html" aria-current="page"><span class="nav-long" data-copy="diamondNav">微流道與鑽石接合</span><span class="nav-short" data-copy="diamondShort">微流道與鑽石接合</span></a>
       <a href="simulation.html"><span class="nav-long" data-copy="physicalNav">模擬 · Physical AI Modeling</span><span class="nav-short" data-copy="physicalShort">模擬</span></a>
     </nav>
@@ -38,7 +38,7 @@
       <div class="area-text">
         <p class="eyebrow" lang="en">Diamond bonding &amp; liquid cooling</p>
         <h1 id="diamond-bonding-title" data-copy="diamondTitle">微流道與鑽石接合</h1>
-        <p class="area-intro" data-copy="diamondIntro">這個散熱構想讓晶片熱點的熱量先沿鑽石均熱片擴散，再由微流道內的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。</p>
+        <p class="area-intro" data-copy="diamondIntro">這個設計在鑽石板上開出平行微流道，再用上蓋封住流道。晶片接合在鑽石板底面，熱量經鑽石傳到流道壁，由流過的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。</p>
         <div class="area-links">
           <button type="button" aria-haspopup="dialog" data-topic="thermal" data-copy="diamondNote">微流道散熱研究</button>
           <a href="simulation.html#flow-lab" data-copy="flowLink">比較流道配置</a>
@@ -46,13 +46,13 @@
         </div>
       </div>
       <figure>
-        <img src="assets/diamond.webp" width="1500" height="1000" fetchpriority="high" alt="">
-        <figcaption data-copy="diamondCaption">概念圖 · 晶片、鑽石均熱片與微流道冷板</figcaption>
+        <img src="assets/diamond.webp?v=diamond" width="1500" height="1000" fetchpriority="high" alt="">
+        <figcaption data-copy="diamondCaption">分解示意圖 · 由上而下依序為上蓋、刻有微流道的鑽石板及晶片。</figcaption>
       </figure>
     </section>
   </div>
 </main>
-<footer><div class="container footer-row"><a class="wordmark" href="./" aria-label="Techforce"><span class="brand-mark" aria-hidden="true"></span>Techforce</a><a class="top-link" href="#top" data-copy="top">回到頁首</a></div></footer>
+<footer><div class="container footer-row"><a class="wordmark" href="./" aria-label="TechForce"><span class="brand-mark" aria-hidden="true"></span>TechForce</a><a class="top-link" href="#top" data-copy="top">回到頁首</a></div></footer>
 <dialog id="topic-dialog" aria-labelledby="detail-title">
   <div class="dialog-head"><span class="eyebrow"><i></i>Research notes</span><button type="button" class="close" aria-label="關閉"><span></span></button></div>
   <div class="dialog-body" tabindex="0"><div class="dialog-image"><img id="detail-image" alt=""></div><div class="dialog-text"><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><p class="detail-intro" id="detail-intro"></p><div id="detail-sections"></div></div></div>

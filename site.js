@@ -25,10 +25,10 @@
       inspectionTitle: "AOI 檢測機",
       inspectionIntro: "晶粒邊角的暗區，是崩邊還是反光？比較不同照明角度下的影像，標出疑似缺陷的位置，再用顯微鏡複查，統計漏檢與誤報。",
       inspectionCaption: "概念圖 · 檢測鏡頭與晶圓載台",
-      placerNav: "植片機",
+      placerNav: "固晶機",
       placerNote: "對位與施壓研究",
       frameCase: "機架彎曲算例",
-      placerTitle: "植片機",
+      placerTitle: "固晶機",
       placerIntro: "吸嘴從晶圓取起晶粒，相機比對晶粒與基板的標記，修正平移與旋轉角度後再放片。比較接觸前後的標記位置，檢查下壓時機架撓曲是否影響對位。",
       placerCaption: "概念圖 · 對位相機、接合頭與載台",
       diamondNav: "微流道與鑽石接合",
@@ -36,25 +36,25 @@
       flowLink: "比較流道配置",
       bondCase: "矽與玻璃翹曲算例",
       diamondTitle: "微流道與鑽石接合",
-      diamondIntro: "這個散熱構想讓晶片熱點的熱量先沿鑽石均熱片擴散，再由微流道內的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。",
-      diamondCaption: "概念圖 · 晶片、鑽石均熱片與微流道冷板",
+      diamondIntro: "這個設計在鑽石板上開出平行微流道，再用上蓋封住流道。晶片接合在鑽石板底面，熱量經鑽石傳到流道壁，由流過的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。",
+      diamondCaption: "分解示意圖 · 由上而下依序為上蓋、刻有微流道的鑽石板及晶片。",
       physicalNav: "模擬 · Physical AI Modeling",
       physicalNote: "熱流建模研究",
       physicsCases: "開源模擬算例",
       physicalTitle: "工程模擬",
       physicalIntro: "能否快速預測新設計的熱點？我們規劃用幾何、功率與流量的模擬資料訓練代理模型，以能量守恆檢查預測，再用未參與訓練的工況與實測溫度驗證。下方公開算例提供物理模型基準。",
       physicalCaption: "概念圖 · 風冷機箱表面溫度分布",
-      allTopics: "全部主題", inspectionShort: "AOI", placerShort: "植片機",
+      allTopics: "全部主題", inspectionShort: "AOI", placerShort: "固晶機",
       diamondShort: "微流道與鑽石接合", physicalShort: "模擬",
       aoiAlt: "晶圓載台上方的光學檢測鏡頭與環形照明",
-      title:"Techforce｜先進製造研究", skip:"跳至主要內容", researchNav:"選擇技術主題", casesHeading:"開源模擬算例",
+      title:"TechForce｜先進製造研究", skip:"跳至主要內容", researchNav:"選擇技術主題", casesHeading:"開源模擬算例",
       casesDeck:"四個工程模型，從流道壓降到機台彎曲應力。每張結果圖都附計算條件、開源參考和可下載的 Python 程式。", studiesNav:"模擬圖輯", studiesLink:"查看熱變形、熱翹曲與設計最佳化圖輯", labNav:"流道設計室",
-      heroIntro:"從晶粒檢測與植片，到鑽石散熱與物理建模。", explore:"探索技術", heroCaption:"微流道散熱組件 · 概念示意",
+      heroIntro:"從晶粒檢測與固晶，到鑽石散熱與物理建模。", explore:"探索技術", heroCaption:"鑽石微流道散熱組件 · 概念示意",
       labDeck:"同樣一塊冷板，冷卻液可以走哪幾條路？切換配置，跟著流動示意比較三種設計。",
-      schematic:"冷板流路示意", aboutTitle:"關於 Techforce", aboutBody:"Techforce 研究半導體製造中的光學檢測、晶粒定位與接合散熱。我們從設備動作和材料界面建立物理模型，規劃如何用影像、溫度與位移量測驗證預測。",
+      schematic:"冷板流路示意", aboutTitle:"關於 TechForce", aboutBody:"TechForce 研究半導體製造中的光學檢測、固晶與接合散熱。我們從設備動作和材料界面建立物理模型，規劃如何用影像、溫度與位移量測驗證預測。",
       figureNote:"研發概念圖示意設備與組件的形狀，尺寸與層厚僅供參考。工程算例的結果圖依各案例所列的模型條件計算。", top:"回到頁首",
       navLabel:"主選單", close:"關閉專題", modes:"選擇流道幾何", question:"設計問題", approach:"研究方法", verify:"如何驗證",
-      thermalAlt:"透明上蓋與微流道散熱板的分解概念圖", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt:"精密接合開發設備概念圖"
+      thermalAlt:"透明上蓋下方的鑽石板剖面，可見平行微流道。", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt:"精密接合開發設備概念圖"
     },
     en: {
       inspectionNav: "AOI inspection",
@@ -73,8 +73,8 @@
       flowLink: "Compare flow paths",
       bondCase: "Silicon–glass warpage study",
       diamondTitle: "Microchannels & diamond bonding",
-      diamondIntro: "In this cooling concept, a diamond layer spreads heat from a die hot spot before coolant in the microchannels carries it away. The design must account for thermal resistance at the bond, channel pressure loss and warpage after cooldown.",
-      diamondCaption: "Concept rendering · Die, diamond heat spreader and microchannel cold plate",
+      diamondIntro: "In this design, a lid seals parallel microchannels cut into the diamond plate. Heat from the die bonded to the underside travels through the diamond to the channel walls, where the coolant carries it away. The design must account for thermal resistance at the bond, channel pressure loss and warpage after cooldown.",
+      diamondCaption: "Exploded concept view · From top to bottom, a lid, a diamond plate with etched microchannels and a die.",
       physicalNav: "Simulation",
       physicalNote: "Thermal modeling",
       physicsCases: "Simulation cases",
@@ -84,14 +84,14 @@
       allTopics: "All topics", inspectionShort: "AOI", placerShort: "Die bonder",
       diamondShort: "Bonding", physicalShort: "Simulation",
       aoiAlt: "Inspection lens and ring illumination above a wafer stage",
-      title:"Techforce | Advanced Manufacturing", skip:"Skip to content", researchNav:"Choose a research area", casesHeading:"Open-source simulation studies",
+      title:"TechForce | Advanced Manufacturing", skip:"Skip to content", researchNav:"Choose a research area", casesHeading:"Open-source simulation studies",
       casesDeck:"Four engineering models span channel pressure loss, package temperatures, post-bond warpage and frame bending. Each figure includes the model conditions, an open-source reference and a downloadable Python calculation.", studiesNav:"Simulation studies", studiesLink:"Explore thermal deformation, warpage and design optimization", labNav:"Flow design lab",
-      heroIntro:"Explore die inspection and placement, diamond cooling and physical modeling.", explore:"Explore research", heroCaption:"Exploded view · concept rendering",
+      heroIntro:"Explore die inspection and bonding, diamond cooling and physical modeling.", explore:"Explore research", heroCaption:"Exploded view · concept rendering",
       labDeck:"How many ways can coolant cross a cold plate? Switch layouts and follow the flow through three candidate designs.",
-      schematic:"Cold plate flow paths", aboutTitle:"About Techforce", aboutBody:"Techforce studies optical inspection, die placement and heat transfer across bonded interfaces. We model machine motion and material layers, then plan tests using images, temperatures and displacement measurements.",
+      schematic:"Cold plate flow paths", aboutTitle:"About TechForce", aboutBody:"TechForce studies optical inspection, die bonding and heat transfer across bonded interfaces. We model machine motion and material layers, then plan tests using images, temperatures and displacement measurements.",
       figureNote:"Concept renderings illustrate equipment and component geometry. The engineering case figures use the model conditions specified for each calculation.", top:"Back to top",
       navLabel:"Main navigation", close:"Close research note", modes:"Choose a channel layout", question:"Design question", approach:"Research approach", verify:"How to test it",
-      thermalAlt:"Exploded concept of a microchannel plate with a transparent cover", simulationAlt:"Conceptual surface temperature distribution inside a fan-cooled electronics enclosure", automationAlt:"Proposed precision bonding development station"
+      thermalAlt:"A cutaway of parallel microchannels in a diamond plate beneath a transparent lid.", simulationAlt:"Conceptual surface temperature distribution inside a fan-cooled electronics enclosure", automationAlt:"Proposed precision bonding development station"
     }
   };
 
@@ -173,7 +173,7 @@
       el.setAttribute("aria-pressed", String(el.dataset.lang === language));
     });
     find("#nav").setAttribute("aria-label", t("navLabel"));
-    document.title = area ? area.querySelector("h1").textContent + " | Techforce" : t("title");
+    document.title = area ? area.querySelector("h1").textContent + " | TechForce" : t("title");
     find('meta[name="description"]').content = area ? area.querySelector(".area-intro").textContent : t("heroIntro");
     if (dialog) find(".close").setAttribute("aria-label", t("close"));
     if (simulation) {

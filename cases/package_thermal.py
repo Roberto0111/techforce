@@ -1,4 +1,4 @@
-"""Reproduce the Techforce package interface thickness sweep with HotSpot Example 2.
+"""Reproduce the TechForce package interface thickness sweep with HotSpot Example 2.
 
 Requirements: git, make, a C compiler, Python with NumPy, Matplotlib and Pillow.
 Build the reference solver separately, then run:

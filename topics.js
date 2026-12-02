@@ -25,16 +25,16 @@ window.techTopics = [
     category: { zh: "熱管理", en: "THERMAL ENGINEERING" },
     title: { zh: "微流道散熱", en: "Microchannel Cooling" },
     intro: {
-      zh: "讓冷卻液流過晶片附近的細小通道，研究如何帶走集中在熱點的熱量。",
-      en: "Tiny channels carry coolant close to the chip, drawing heat away from local hot spots."
+      zh: "剖面示意圖將上蓋畫成透明，方便看清鑽石板上的平行微流道。冷卻液流過這些通道，帶走晶片傳到鑽石板的熱量。",
+      en: "The cutaway shows the lid as transparent to reveal the parallel channels in the diamond plate. Coolant flowing through them removes heat conducted from the die into the diamond."
     },
     question: {
       zh: "流道變窄，冷卻液也更難通過。在泵浦能提供的壓力下，怎樣的流道配置能照顧到晶片上最熱的位置？",
       en: "Narrower channels resist flow. With a given pump pressure, which layout can carry enough coolant to the hottest part of a chip?"
     },
     approach: {
-      zh: "以相同的晶片尺寸和熱源分布，比較流道排列、進出水位置，以及晶片與冷卻板之間的接合方式，追蹤熱從晶片傳到液體的路徑。",
-      en: "Hold chip size and heat load constant while varying channel layout, inlet and outlet positions, and the bond to the cooling plate. Trace how heat travels from the chip into the liquid."
+      zh: "以相同的晶片尺寸和熱源分布，比較流道排列、進出水位置，以及晶片與鑽石板之間的接合方式，追蹤熱從晶片傳到液體的路徑。",
+      en: "Hold chip size and heat load constant while varying channel layout, inlet and outlet positions, and the bond to the diamond plate. Trace how heat travels from the chip into the liquid."
     },
     verify: {
       zh: "在測試片上逐步調整流量，記錄熱點溫度和流道兩端的壓差，再檢查接合與密封處，確認各種設計的取捨。",
