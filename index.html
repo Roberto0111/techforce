@@ -4,30 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101112">
-  <meta name="description" content="探索 Techforce 的先進製造研究，從微流道晶片散熱、多物理模擬到精密自動化。">
+  <meta name="description" content="Techforce 的四大研究方向涵蓋 AOI 檢測機、植片機、微流道與鑽石接合，以及 Physical AI Modeling。">
   <title>Techforce｜先進製造研究</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/hero.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="topics.js"></script>
+  <link rel="stylesheet" href="style.css?v=4areas">
+  <script defer src="topics.js?v=4areas"></script>
   <script defer src="flow-diagram.js"></script>
   <script defer src="simulation-studies.js"></script>
   <script defer src="case-data.js"></script>
   <script defer src="engineering-cases.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=4areas"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#research" data-copy="skip">跳到技術探索</a>
-<header class="header" id="top">
+<header class="header">
   <div class="container nav-row">
     <a class="wordmark" href="#top" aria-label="Techforce"><span class="brand-mark" aria-hidden="true"></span>Techforce</a>
     <nav class="nav" id="nav" aria-label="主選單">
-      <a href="#research" data-copy="researchNav">技術探索</a>
-      <a href="#engineering-cases" data-copy="casesNav">工程算例</a>
-      <a href="#simulation-studies" data-copy="studiesNav">模擬圖輯</a>
-      <a href="#flow-lab" data-copy="labNav">流道設計室</a>
-      <a href="#about" data-copy="aboutNav">關於 Techforce</a>
+      <a href="#aoi" data-copy="inspectionNav">AOI 檢測機</a>
+      <a href="#die-bonder" data-copy="placerNav">植片機</a>
+      <a href="#diamond-bonding" data-copy="diamondNav">微流道與鑽石接合</a>
+      <a href="#physical-ai" data-copy="physicalNav">Physical AI Modeling</a>
+      <details class="nav-more">
+        <summary data-copy="moreNav">更多</summary>
+        <div>
+          <a href="#research" data-copy="researchNav">技術探索</a>
+          <a href="#engineering-cases" data-copy="casesNav">工程算例</a>
+          <a href="#simulation-studies" data-copy="studiesNav">模擬圖輯</a>
+          <a href="#flow-lab" data-copy="labNav">流道設計室</a>
+          <a href="#about" data-copy="aboutNav">關於 Techforce</a>
+        </div>
+      </details>
     </nav>
     <div class="nav-tools">
       <div class="languages" role="group" aria-label="Language / 語言">
@@ -44,7 +53,7 @@
       <div class="hero-copy">
         <p class="eyebrow hero-overline"><i></i>Advanced manufacturing</p>
         <h1 id="hero-title" lang="en">Beneath<br>the surface<span>.</span></h1>
-        <p class="hero-intro" data-copy="heroIntro">從晶片散熱到精密自動化，探索製造的微觀世界。</p>
+        <p class="hero-intro" data-copy="heroIntro">從晶粒檢測與植片，到鑽石散熱與物理建模。</p>
         <a class="action" href="#research"><span class="grid-icon" aria-hidden="true"></span><span data-copy="explore">探索技術</span></a>
       </div>
       <div class="hero-caption"><span class="target-icon" aria-hidden="true"></span><span><b>Microchannel assembly</b><small data-copy="heroCaption">微流道散熱組件 · 概念示意</small></span></div>
@@ -52,19 +61,78 @@
   </section>
   <div class="ticker">
     <div class="ticker-track" aria-hidden="true">
-      <div class="ticker-run"><span>Microchannel cooling</span><i>✳</i><span>Multiphysics simulation</span><i>✳</i><span>Precision automation</span><i>✳</i></div>
-      <div class="ticker-run"><span>Microchannel cooling</span><i>✳</i><span>Multiphysics simulation</span><i>✳</i><span>Precision automation</span><i>✳</i></div>
-      <div class="ticker-run"><span>Microchannel cooling</span><i>✳</i><span>Multiphysics simulation</span><i>✳</i><span>Precision automation</span><i>✳</i></div>
+      <div class="ticker-run"><span>AOI inspection</span><i>✳</i><span>Die bonding</span><i>✳</i><span>Microchannels &amp; diamond bonding</span><i>✳</i><span>Physical AI Modeling</span><i>✳</i></div>
+      <div class="ticker-run"><span>AOI inspection</span><i>✳</i><span>Die bonding</span><i>✳</i><span>Microchannels &amp; diamond bonding</span><i>✳</i><span>Physical AI Modeling</span><i>✳</i></div>
+      <div class="ticker-run"><span>AOI inspection</span><i>✳</i><span>Die bonding</span><i>✳</i><span>Microchannels &amp; diamond bonding</span><i>✳</i><span>Physical AI Modeling</span><i>✳</i></div>
     </div>
   </div>
   <section id="research" class="research section">
     <div class="container">
       <div class="section-heading">
         <div><p class="eyebrow"><i></i>Research areas</p><h2 data-copy="researchNav">技術探索</h2></div>
-        <p class="section-deck" data-copy="researchDeck">從元件、模型到設備，走進 Techforce 的三個研究方向。</p>
       </div>
-      <div id="topics" class="cards"></div>
-      <noscript><p>微流道散熱、多物理模擬與精密自動化。請啟用 JavaScript 以閱讀技術專題並操作流道示意。</p></noscript>
+      <section class="area" id="aoi" aria-labelledby="aoi-title">
+        <div class="area-text">
+          <p class="eyebrow" lang="en">Machine vision</p>
+          <h3 id="aoi-title" data-copy="inspectionTitle">AOI 檢測機</h3>
+          <p class="area-intro" data-copy="inspectionIntro">晶粒邊角的暗區，是崩邊還是反光？比較不同照明角度下的影像，標出疑似缺陷的位置，再用顯微鏡複查，統計漏檢與誤報。</p>
+          <div class="area-links">
+            <button type="button" aria-haspopup="dialog" data-topic="aoi" data-copy="inspectionNote">檢測與複判方法</button>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/aoi.webp" width="1500" height="1000" loading="lazy" alt="">
+          <figcaption data-copy="inspectionCaption">概念圖 · 檢測鏡頭與晶圓載台</figcaption>
+        </figure>
+      </section>
+      <section class="area" id="die-bonder" aria-labelledby="die-bonder-title">
+        <div class="area-text">
+          <p class="eyebrow" lang="en">Precision assembly</p>
+          <h3 id="die-bonder-title" data-copy="placerTitle">植片機</h3>
+          <p class="area-intro" data-copy="placerIntro">吸嘴從晶圓取起晶粒，相機比對晶粒與基板的標記，修正平移與旋轉角度後再放片。比較接觸前後的標記位置，檢查下壓時機架撓曲是否影響對位。</p>
+          <div class="area-links">
+            <button type="button" aria-haspopup="dialog" data-topic="automation" data-copy="placerNote">對位與施壓研究</button>
+            <a href="#case-bending" data-copy="frameCase">機架彎曲算例</a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/automation.webp" width="1500" height="1000" loading="lazy" alt="">
+          <figcaption data-copy="placerCaption">概念圖 · 對位相機、接合頭與載台</figcaption>
+        </figure>
+      </section>
+      <section class="area" id="diamond-bonding" aria-labelledby="diamond-bonding-title">
+        <div class="area-text">
+          <p class="eyebrow" lang="en">Diamond bonding &amp; liquid cooling</p>
+          <h3 id="diamond-bonding-title" data-copy="diamondTitle">微流道與鑽石接合</h3>
+          <p class="area-intro" data-copy="diamondIntro">這個散熱構想讓晶片熱點的熱量先沿鑽石均熱片擴散，再由微流道內的冷卻液帶走。設計時要一起評估接合界面熱阻、流道壓降，以及組件冷卻後的翹曲。</p>
+          <div class="area-links">
+            <button type="button" aria-haspopup="dialog" data-topic="thermal" data-copy="diamondNote">微流道散熱研究</button>
+            <a href="#flow-lab" data-copy="flowLink">比較流道配置</a>
+            <a href="#case-bonding" data-copy="bondCase">矽與玻璃翹曲算例</a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/diamond.webp" width="1500" height="1000" loading="lazy" alt="">
+          <figcaption data-copy="diamondCaption">概念圖 · 晶片、鑽石均熱片與微流道冷板</figcaption>
+        </figure>
+      </section>
+      <section class="area" id="physical-ai" aria-labelledby="physical-ai-title">
+        <div class="area-text">
+          <p class="eyebrow" lang="en">Physics-informed learning</p>
+          <h3 id="physical-ai-title" data-copy="physicalTitle">Physical AI Modeling</h3>
+          <p class="area-intro" data-copy="physicalIntro">能否快速預測新設計的熱點？我們規劃用幾何、功率與流量的模擬資料訓練代理模型，以能量守恆檢查預測，再用未參與訓練的工況與實測溫度驗證。下方公開算例提供物理模型基準。</p>
+          <div class="area-links">
+            <button type="button" aria-haspopup="dialog" data-topic="simulation" data-copy="physicalNote">熱流建模研究</button>
+            <a href="#engineering-cases" data-copy="physicsCases">開源模擬算例</a>
+            <a href="#simulation-studies" data-copy="studyLink">模擬與設計最佳化</a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/simulation.webp" width="1500" height="1000" loading="lazy" alt="">
+          <figcaption data-copy="physicalCaption">概念圖 · 風冷機箱表面溫度分布</figcaption>
+        </figure>
+      </section>
+      <noscript><p>請啟用 JavaScript 閱讀研究方法與工程算例，並操作流道示意。</p></noscript>
     </div>
   </section>
   <section id="engineering-cases" class="engineering-cases section" aria-labelledby="cases-heading">
@@ -182,7 +250,7 @@
   <section id="about" class="about section">
     <div class="container about-grid">
       <div><p class="eyebrow"><i></i>About Techforce</p><h2 data-copy="aboutTitle">關於 Techforce</h2></div>
-      <div><p class="about-text" data-copy="aboutBody">Techforce 的先進製造研究，從晶片熱點延伸到精密接合設備。我們透過結構概念圖、物理模型與測試規劃，探討散熱設計如何在製造與組裝中實現。</p>
+      <div><p class="about-text" data-copy="aboutBody">Techforce 研究半導體製造中的光學檢測、晶粒定位與接合散熱。我們從設備動作和材料界面建立物理模型，規劃如何用影像、溫度與位移量測驗證預測。</p>
       <p class="figure-note" data-copy="figureNote">研發概念圖示意設備與組件的形狀，尺寸與層厚僅供參考。工程算例的結果圖依各案例所列的模型條件計算。</p></div>
     </div>
   </section>

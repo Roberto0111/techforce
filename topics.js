@@ -1,5 +1,26 @@
 window.techTopics = [
   {
+    id: "aoi",
+    category: { zh: "機器視覺", en: "MACHINE VISION" },
+    title: { zh: "晶粒外觀檢測", en: "Die surface inspection" },
+    intro: {
+      zh: "以晶粒邊緣為例，設計能把崩邊和表面反光分開辨識的光學檢測流程。",
+      en: "Use the edge of a die to study how optical inspection can distinguish a chip from a surface reflection."
+    },
+    question: {
+      zh: "哪些缺陷會在正面照明下被反光遮住？改變光源角度後，完整的邊緣又會不會被誤判？",
+      en: "Which defects does glare hide under direct lighting? Could a different angle cause an intact edge to be flagged?"
+    },
+    approach: {
+      zh: "規劃在正面與斜向照明下拍攝同一顆晶粒，利用標記對齊影像。比對邊緣輪廓，保留異常區域的座標與原圖，供複判時回查。",
+      en: "Capture the same die under direct and oblique light and register the images using fiducials. Compare edge profiles and retain the coordinates and source image of each suspect area for review."
+    },
+    verify: {
+      zh: "用另一批晶粒測試，對判定正常與異常的樣本都做顯微鏡複查。按崩邊尺寸統計漏檢率，並記錄完整晶粒的誤報率與每顆檢測時間。",
+      en: "Test a separate batch and review both accepted and flagged samples under a microscope. Report the miss rate by chip size, the false alarm rate for intact dies and the inspection time per die."
+    }
+  },
+  {
     id: "thermal",
     category: { zh: "熱管理", en: "THERMAL ENGINEERING" },
     title: { zh: "微流道散熱", en: "Microchannel Cooling" },
