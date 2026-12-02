@@ -26,11 +26,19 @@
       inspectionIntro: "晶粒邊角的暗區，是崩邊還是反光？比較不同照明角度下的影像，標出疑似缺陷的位置，再用顯微鏡複查，統計漏檢與誤報。",
       inspectionCaption: "概念圖 · 檢測鏡頭與晶圓載台",
       placerNav: "固晶機",
-      placerNote: "對位與施壓研究",
-      frameCase: "機架彎曲算例",
+      bonderZoom: "放大整機圖",
+      bonderLayout: "機構與功能",
+      bonderVision: "晶片與銦片定位",
+      bonderVisionText: "晶片與銦片各有一組定位光學元件。晶片定位相機設在主龍門，銦片定位組設在底座。",
+      bonderStage: "取放與固定",
+      bonderStageText: "吸嘴取起並放下晶片。載台上的真空吸附板固定工件，供對位與放片。",
+      bonderMeasure: "檢測與量測",
+      bonderMeasureText: "放片後可用光學影像檢查晶片是否偏移。機台另設測高與力感測元件，可供檢查工作高度與接觸力。",
+      placerNote: "如何驗證放片位置",
+      frameCase: "機架彎曲模擬（通用算例）",
       placerTitle: "固晶機",
-      placerIntro: "吸嘴從晶圓取起晶粒，相機比對晶粒與基板的標記，修正平移與旋轉角度後再放片。比較接觸前後的標記位置，檢查下壓時機架撓曲是否影響對位。",
-      placerCaption: "概念圖 · 對位相機、接合頭與載台",
+      placerIntro: "TechForce 固晶機採雙龍門設計。主龍門上的吸嘴與相機負責晶片取放和定位，副龍門上的光學模組則用來檢查放片後的位置。",
+      placerCaption: "設備概念圖。AI 依整機 CAD 預覽繪製，機身材質、內部配置與操作畫面僅供示意。",
       diamondNav: "微流道與鑽石接合",
       diamondNote: "微流道散熱研究",
       flowLink: "比較流道配置",
@@ -54,7 +62,7 @@
       schematic:"冷板流路示意", aboutTitle:"關於 TechForce", aboutBody:"TechForce 研究半導體製造中的光學檢測、固晶與接合散熱。我們從設備動作和材料界面建立物理模型，規劃如何用影像、溫度與位移量測驗證預測。",
       figureNote:"研發概念圖示意設備與組件的形狀，尺寸與層厚僅供參考。工程算例的結果圖依各案例所列的模型條件計算。", top:"回到頁首",
       navLabel:"主選單", close:"關閉專題", modes:"選擇流道幾何", question:"設計問題", approach:"研究方法", verify:"如何驗證",
-      thermalAlt:"透明上蓋下方的鑽石板剖面，可見平行微流道。", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt:"精密接合開發設備概念圖"
+      thermalAlt:"透明上蓋下方的鑽石板剖面，可見平行微流道。", simulationAlt:"風冷電子機箱的表面溫度分布概念圖", automationAlt: "TechForce 固晶機斜前方概念圖，可見前方操作面板與透明機罩內的工作區。"
     },
     en: {
       inspectionNav: "AOI inspection",
@@ -63,11 +71,19 @@
       inspectionIntro: "Is a dark corner a chip in the die or a reflection? Compare images taken under different lighting angles, flag suspect locations and use microscope review to count missed defects and false alarms.",
       inspectionCaption: "Concept rendering · Inspection optics and wafer stage",
       placerNav: "Die bonder",
-      placerNote: "Alignment and loading",
-      frameCase: "Frame bending study",
+      bonderZoom: "Enlarge machine view",
+      bonderLayout: "Machine components",
+      bonderVision: "Die and indium placement",
+      bonderVisionText: "Separate optics locate the die and the indium preform. The die camera sits on the main gantry and the indium alignment unit sits on the base.",
+      bonderStage: "Pickup and workholding",
+      bonderStageText: "The nozzle picks up and places the die. A vacuum plate on the stage holds the workpiece in position during alignment and placement.",
+      bonderMeasure: "Inspection and measurement",
+      bonderMeasureText: "Post-placement images can reveal a shift in die position. Height and force sensors support separate checks of working height and contact force.",
+      placerNote: "Checking placement accuracy",
+      frameCase: "Frame bending simulation (generic example)",
       placerTitle: "Die bonder",
-      placerIntro: "A vacuum tool picks up a die. Cameras locate marks on the die and substrate to correct position and rotation before placement. Comparing the marks before and after contact helps test whether frame deflection affects alignment.",
-      placerCaption: "Concept rendering · Alignment camera, bonding head and stage",
+      placerIntro: "The TechForce die bonder uses two gantries. A pickup nozzle and alignment camera on the main gantry position the die. An optical module on the second gantry checks its position after placement.",
+      placerCaption: "Equipment concept rendering based on a CAD preview. AI-generated finishes, internal layout and screen graphics are illustrative.",
       diamondNav: "Microchannels & diamond bonding",
       diamondNote: "Cooling research",
       flowLink: "Compare flow paths",
@@ -91,7 +107,7 @@
       schematic:"Cold plate flow paths", aboutTitle:"About TechForce", aboutBody:"TechForce studies optical inspection, die bonding and heat transfer across bonded interfaces. We model machine motion and material layers, then plan tests using images, temperatures and displacement measurements.",
       figureNote:"Concept renderings illustrate equipment and component geometry. The engineering case figures use the model conditions specified for each calculation.", top:"Back to top",
       navLabel:"Main navigation", close:"Close research note", modes:"Choose a channel layout", question:"Design question", approach:"Research approach", verify:"How to test it",
-      thermalAlt:"A cutaway of parallel microchannels in a diamond plate beneath a transparent lid.", simulationAlt:"Conceptual surface temperature distribution inside a fan-cooled electronics enclosure", automationAlt:"Proposed precision bonding development station"
+      thermalAlt:"A cutaway of parallel microchannels in a diamond plate beneath a transparent lid.", simulationAlt:"Conceptual surface temperature distribution inside a fan-cooled electronics enclosure", automationAlt: "Concept view of the TechForce die bonder, showing the front console and enclosed work area."
     }
   };
 
@@ -116,7 +132,7 @@
   });
 
   function showTopic(topic) {
-    find("#detail-image").src = "assets/" + topic.id + ".webp";
+    find("#detail-image").src = topic.image || "assets/" + topic.id + ".webp";
     find("#detail-image").alt = t(topic.id + "Alt");
     find("#detail-category").textContent = topic.category[language];
     find("#detail-title").textContent = topic.title[language];

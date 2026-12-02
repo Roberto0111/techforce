@@ -64,23 +64,24 @@ window.techTopics = [
   },
   {
     id: "automation",
-    category: { zh: "接合設備", en: "PRECISION BONDING" },
-    title: { zh: "精密自動化", en: "Precision Automation" },
+    image: "assets/automation.webp?v=bonder",
+    category: { zh: "固晶機", en: "Die bonder" },
+    title: { zh: "放片位置的驗證", en: "Verifying die placement" },
     intro: {
-      zh: "以精密接合設備為例，探索兩片材料從光學對位到接觸施壓的過程。",
-      en: "Explore how a precision bonding station might align two parts optically, bring them into contact and apply a controlled load."
+      zh: "可用以下試驗，檢查晶片落在載板上的位置與角度。",
+      en: "This proposed test checks where the die lands on the carrier and how it is oriented."
     },
     question: {
-      zh: "兩片試片在鏡頭下對準後，接合頭下壓時還能保持對位嗎？如何在接觸瞬間辨認位置偏移或施力過大？",
-      en: "Two samples line up under the camera. Will they stay aligned when the bonding head descends, and how could the station detect a shift or excessive force at contact?"
+      zh: "在相同條件下重複放片，晶片會固定偏向一側，還是每次偏移的方向和距離都不同？",
+      en: "Does the die consistently shift to one side, or do the direction and distance vary from one placement to the next?"
     },
     approach: {
-      zh: "概念設備先用相機比對試片上的對位標記，再以位置控制讓接合頭接近工件。接觸後讀取荷重元訊號，調整下壓力並同步記錄位移。",
-      en: "The concept uses a camera to compare alignment marks and position control to guide the bonding head toward the sample. After contact, a load cell would guide force adjustments while the station records travel."
+      zh: "以載板上的標記為基準，從放片後的影像找出晶片中心與邊緣方向，再與目標位置和角度比較。",
+      en: "Use reference marks on the carrier to locate the die center and edge orientation in a post-placement image. Compare both with the intended position and angle."
     },
     verify: {
-      zh: "可用同一組試片條件反覆接合，比較施壓前後的標記偏移、力與位移曲線，再檢查接合界面，評估動作的重複性與接合品質。",
-      en: "Repeat the operation on comparable samples, measure alignment shifts before and after loading, and compare force–travel curves. Inspect the bonded interfaces to assess repeatability and bond quality."
+      zh: "重複放片並記錄水平、垂直與角度偏差。抽樣用獨立顯微鏡複測，比較平均偏移與各次量測的分散程度。",
+      en: "Repeat the placement and record deviations along both axes and in rotation. Cross-check a sample under an independent microscope and compare the average offset and spread."
     }
   }
 ];

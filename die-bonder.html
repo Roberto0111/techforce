@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101112">
-  <meta name="description" content="吸嘴從晶圓取起晶粒，相機比對晶粒與基板的標記，修正平移與旋轉角度後再放片。比較接觸前後的標記位置，檢查下壓時機架撓曲是否影響對位。">
+  <meta name="description" content="TechForce 固晶機採雙龍門設計。主龍門上的吸嘴與相機負責晶片取放和定位，副龍門上的光學模組則用來檢查放片後的位置。">
   <title>固晶機 | TechForce</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/automation.webp">
+  <link rel="preload" as="image" href="assets/automation.webp?v=bonder">
   <link rel="preload" as="font" type="font/woff2" href="assets/instrument-sans.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=pages">
-  <script defer src="topics.js?v=diamond"></script>
-  <script defer src="site.js?v=diamond"></script>
+  <link rel="stylesheet" href="style.css?v=bonder">
+  <script defer src="topics.js?v=bonder"></script>
+  <script defer src="site.js?v=bonder"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-copy="skip">跳至主要內容</a>
@@ -36,18 +36,38 @@
     <a class="all-topics" href="./#research" data-copy="allTopics">全部主題</a>
     <section class="area" id="die-bonder" aria-labelledby="die-bonder-title">
       <div class="area-text">
-        <p class="eyebrow" lang="en">Precision assembly</p>
+        <p class="eyebrow" lang="en">Dual-gantry die bonder</p>
         <h1 id="die-bonder-title" data-copy="placerTitle">固晶機</h1>
-        <p class="area-intro" data-copy="placerIntro">吸嘴從晶圓取起晶粒，相機比對晶粒與基板的標記，修正平移與旋轉角度後再放片。比較接觸前後的標記位置，檢查下壓時機架撓曲是否影響對位。</p>
-        <div class="area-links">
-          <button type="button" aria-haspopup="dialog" data-topic="automation" data-copy="placerNote">對位與施壓研究</button>
-          <a href="simulation.html#case-bending" data-copy="frameCase">機架彎曲算例</a>
-        </div>
+        <p class="area-intro" data-copy="placerIntro">TechForce 固晶機採雙龍門設計。主龍門上的吸嘴與相機負責晶片取放和定位，副龍門上的光學模組則用來檢查放片後的位置。</p>
       </div>
       <figure>
-        <img src="assets/automation.webp" width="1500" height="1000" fetchpriority="high" alt="">
-        <figcaption data-copy="placerCaption">概念圖 · 對位相機、接合頭與載台</figcaption>
+        <a class="machine-view" href="assets/automation.webp?v=bonder" target="_blank" rel="noopener">
+          <img src="assets/automation.webp?v=bonder" width="1536" height="1024" fetchpriority="high" alt="">
+          <span data-copy="bonderZoom">放大整機圖</span>
+        </a>
+        <figcaption data-copy="placerCaption">設備概念圖。AI 依整機 CAD 預覽繪製，機身材質、內部配置與操作畫面僅供示意。</figcaption>
       </figure>
+    </section>
+    <section class="machine-layout" aria-labelledby="layout-title">
+      <h2 id="layout-title" data-copy="bonderLayout">機構與功能</h2>
+      <dl>
+        <div>
+          <dt data-copy="bonderVision">晶片與銦片定位</dt>
+          <dd data-copy="bonderVisionText">晶片與銦片各有一組定位光學元件。晶片定位相機設在主龍門，銦片定位組設在底座。</dd>
+        </div>
+        <div>
+          <dt data-copy="bonderStage">取放與固定</dt>
+          <dd data-copy="bonderStageText">吸嘴取起並放下晶片。載台上的真空吸附板固定工件，供對位與放片。</dd>
+        </div>
+        <div>
+          <dt data-copy="bonderMeasure">檢測與量測</dt>
+          <dd data-copy="bonderMeasureText">放片後可用光學影像檢查晶片是否偏移。機台另設測高與力感測元件，可供檢查工作高度與接觸力。</dd>
+        </div>
+      </dl>
+      <div class="area-links">
+        <button type="button" aria-haspopup="dialog" data-topic="automation" data-copy="placerNote">如何驗證放片位置</button>
+        <a href="simulation.html#case-bending" data-copy="frameCase">機架彎曲模擬（通用算例）</a>
+      </div>
     </section>
   </div>
 </main>

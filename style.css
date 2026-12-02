@@ -278,3 +278,31 @@ main { flex: 1; }
   .topic-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-tile h3 { font-size: clamp(1rem, 3.5vw, 1.5rem); }
 }
+
+/* Die bonder */
+.machine-view { display: block; position: relative; cursor: zoom-in; }
+.machine-view span {
+  position: absolute;
+  bottom: .65rem;
+  right: .65rem;
+  padding: .3rem .65rem;
+  background: #111315de;
+  color: #fff;
+  font-size: .875rem;
+  border: 1px solid #ffffff47;
+  border-radius: 3px;
+}
+.machine-view:hover span { border-color: var(--orange); }
+.machine-layout { border-top: 1px solid #c9cbc5; padding-block: clamp(2rem, 4vw, 4rem); }
+.machine-layout h2 { font-size: clamp(1.6rem, 2.2vw, 2.4rem); }
+.machine-layout dl { display: grid; gap: 1.55rem 3.5vw; margin-block: 1.8rem 2rem; }
+.machine-layout dt { font-size: 1.16rem; font-weight: 620; border-left: 3px solid var(--orange); padding-left: .75rem; }
+.machine-layout dd { margin: .6rem 0 0; font-size: 1rem; line-height: 1.75; color: #444948; }
+body:has(#die-bonder) .dialog-image { background: #101112; }
+@media(min-width:761px) {
+  #die-bonder { grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr); }
+  .machine-layout dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media(max-width:760px) {
+  .machine-view span { position: static; display: block; text-align: center; padding: .55rem; border: 0; border-radius: 0; background: #1b1d20; }
+}
